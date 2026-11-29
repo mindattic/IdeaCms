@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "kind": "web",
+  "tagline": "Upload a package. It goes live. No restart, no pipeline.",
+  "summary": "IdeaCms is a single-deployment Blazor CMS for .NET 10: upload a signed .idea package and a page, theme, plugin or component goes live the moment the upload finishes, with no redeploy and no app restart.",
+  "pitchTitle": "A CMS that gets out of the way",
+  "pitch": [
+    "Most sites pay for every new landing page with a build, a pipeline run and a restart. IdeaCms pays once. One deployment, one app pool and one database host as many pages and as many domains as you need, and a new page, theme or widget ships by uploading a zip.",
+    "Pages are free-form HTML, not a grid of zones and panes to fight. Write the markup you want, add your own CSS and JavaScript, and drop live pieces in by tag: `<Component.Card />`, `<Plugin.Tooltip />`. When a page needs real Blazor C# interactivity, ship it as a compiled `.razor` page instead; switching between the two is a row edit, never a schema change.",
+    "Shipping never breaks a live page. Versions are whole numbers that sit side by side, so `V2` lands beside `V1` and pinned pages keep working. A missing or disabled piece renders a clickable placeholder and raises an Admin Inbox alert instead of a crash, and every page version is kept in SQL Server temporal tables so you can inspect and roll back any prior state.",
+    "Every package carries its own RSA-PSS/SHA-256 content signature, checked at one install choke point, and every page body is sanitized before it renders. A first-party library of 7 themes, 15 plugins and 31 components installs on a fresh deployment at boot."
+  ],
+  "audience": [
+    { "title": "Teams running many small sites", "text": "Serve several domains and dozens of landing pages from one deployment and one database instead of one web app each." },
+    { "title": ".NET and Blazor developers", "text": "Build pages, themes, plugins and components against one small frozen SDK, pack them with a CLI, and upload them to a running site." },
+    { "title": "Authors who think in HTML", "text": "Write pages as free-form markup with your own CSS and JS, and compose them from tags without fighting a layout model." },
+    { "title": "Anyone who needs safe releases", "text": "Coexisting versions, reference-guarded deletes, signed packages and full page history mean an upload never takes a live page down." }
+  ],
+  "features": [
+    { "title": "Hot-loaded packages", "text": "A `.idea` is a plain zip with one `idea.json` manifest. Data packages install with zero build; compiled ones load into their own collectible assembly context, so nothing restarts." },
+    { "title": "Two ways to author, one render path", "text": "Data pages keep free-form HTML, CSS and JS in the database for zero-deploy edits; code pages are compiled Blazor components. Both resolve by site and slug through one `PageHost`." },
+    { "title": "Composition by tag", "text": "Drop `<Component.Textbox label=\"Email\" />` into a page and attributes become typed settings. Omit a version to float to the latest, or pin one with `data-version`." },
+    { "title": "Whole-number versions that coexist", "text": "Ship `Cyberspace.V2` beside `V1`, disable a single version, and delete only what no page pins. Page history in temporal tables records which versions each page carried." },
+    { "title": "Never a broken page", "text": "A missing or disabled reference renders a placeholder that opens the uploader prefilled with what is missing, and raises an Admin Inbox alert." },
+    { "title": "Signed and sanitized", "text": "Every package is signature-checked at install, every page body goes through HtmlSanitizer, and author JavaScript lives only in a separate Author-only field." },
+    { "title": "One deployment, many domains", "text": "Each site carries its own host bindings with exact, wildcard and default precedence, so two domains can both own a `/frontpage` and never see each other's." },
+    { "title": "Portable sites", "text": "A `.idealist` file moves pages, settings, media and the package list between environments. Imports are re-runnable, adopt media by SHA-256 and validate every dependency before writing anything." },
+    { "title": "The `ma-idea` CLI", "text": "Pack, inspect, list, verify, sign and wrap packages as NuGet packages, all offline. A `dotnet new` template scaffolds a new page in one command." }
+  ],
+  "stepsTitle": "From idea to live page",
+  "steps": [
+    { "title": "Build a citizen", "text": "Scaffold a page from the template, or write a theme, plugin or component against the frozen `IdeaCms.Abstractions` SDK." },
+    { "title": "Pack it", "text": "`ma-idea pack` turns the built assembly and its assets into a signed `.idea`; `ma-idea verify` checks its dependencies resolve." },
+    { "title": "Upload it", "text": "Drop the `.idea` on the admin upload page. The host validates it, registers it and serves its assets at once." },
+    { "title": "Compose pages", "text": "Write free-form HTML in the admin and place the new piece by tag. It is live the moment you save." }
+  ],
+  "quickstart": {
+    "title": "Run it locally",
+    "text": "You need the .NET 10 SDK, SQL Server and the machine-local MindAttic.Vault files described in `docs/DEV_LOGIN.md`. Sign in at `/login`, then open `/admin`.",
+    "lang": "powershell",
+    "code": "git clone https://github.com/mindattic/IdeaCms.git\ncd IdeaCms\ndotnet build IdeaCms.slnx -c Debug\ndotnet run --project src/IdeaCms.Blazor\n# then open https://localhost:7207/admin"
+  },
+  "screenshots": [
+    { "src": "docs/images/ideas-brochure.png", "caption": "The IdeaCms brochure page, served by IdeaCms itself", "alt": "A light-themed landing page headed MindAttic.Ideas with the line Upload a .idea package. It goes live. No restart. No pipeline." },
+    { "src": "docs/images/public-demo.png", "caption": "A vanilla install with every first-party package and one hello-world page", "alt": "A dark-themed Hello, world page listing things to try: make a page, change the theme, turn on plugins, upload a package." },
+    { "src": "docs/images/company-site.png", "caption": "The MindAttic company site, built from IdeaCms pages and first-party components", "alt": "A dark portfolio page with the MindAttic logo and project cards laid out in a grid." }
+  ],
+  "stack": ["C#", ".NET 10", "Blazor Server", "EF Core", "SQL Server", "NuGet", "NUnit", "Cypress"],
+  "ecosystem": {
+    "text": [
+      "IdeaCms is the family's web front: the MindAttic company site was built from its pages and first-party components. Sign-in comes from MindAttic.Authentication with a hard per-app trust boundary, credentials and settings from MindAttic.Vault, media from MindAttic.Storage and logs go to MindAttic.Log.",
+      "Its themes, plugins and components live in an independent first-party library that compiles only against the frozen SDK, and every package can also travel as its own NuGet package."
+    ],
+    "related": [
+      { "name": "MindAttic.Authentication", "text": "Sign-in, hashing and sessions" },
+      { "name": "MindAttic.Vault", "text": "Keys and settings for every app" },
+      { "name": "MindAttic.Storage", "text": "The media store behind `/_media`" },
+      { "name": "MindAttic.Log", "text": "The family's shared log" }
+    ]
+  },
+  "status": {
+    "stage": "Feature-complete",
+    "headline": "The CMS is done; 1.0 makes it a clean local app",
+    "text": "Every user story for the product is built and test-cited. The remaining work moves it fully onto a local runtime: deployed from the shared run menu against local SQL Server with the old cloud hosting code removed, a handful of known rendering and URL-safety bugs fixed, and the docs brought in line. Nothing new is being added to the product before then.",
+    "milestone": "IdeaCms local 1.0: the owner runs Release from the menu, signs in, edits a page and uploads a .idea."
+  },
+  "callToAction": "Ship your next page as a package"
+}
