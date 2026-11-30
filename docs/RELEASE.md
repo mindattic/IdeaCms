@@ -64,4 +64,4 @@ IDEA-T49; IDEA-T101 = IDEA-T7; IDEA-T102 = IDEA-T20; IDEA-T103 = IDEA-T105.
   backfill, demo/Key Vault, open-ended sweeps, Hetzner move IDEA-T75..T77), kept 7 (IDEA-T7 and IDEA-T49 reworded),
   new tasks 2 (IDEA-T104, IDEA-T105).
 - 2026-11-30 — MAT-T360 consolidation (MAT-T384): 9 open → done 0, superseded 0, wont-do 0, kept 9 (IDEA-T20 and
-  IDEA-T102 retargeted at docs/overview.md); spec: built 71, active 9 tasks, next milestone 5 stories (MS-140).
+  IDEA-T102 retargeted at docs/overview.md); spec: built 75, active 9 tasks, next milestone 5 stories (MS-140).
