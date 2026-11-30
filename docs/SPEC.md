@@ -402,6 +402,9 @@ Authors theme, compose and add media to any page without code, on themes proven 
   - Given the docs, when read, then overview, BIBLE, SPEC and USER_STORIES describe 1.1 with no stale statement.
   - Given the owner runs the 1.1 flows, when satisfied, then they sign off the milestone.
 
+### Added by MAT-T477 (owner stories and cross-repo links)
+- **T IDEA-T213 Drop MindAttic.Storage.Azure** (feature IDEA-T99 Cloud-free codebase, MS-9): IdeaCms stores files on local disk through MindAttic.Storage; MindAttic.Storage's M.MDIA-T52 requires it.
+
 ## 5. Non-functional requirements
 - **Platform:** .NET 10, Blazor Server (Static or InteractiveServer for uploaded types), Windows, local SQL Server.
 - **Safety:** every page body is sanitized at every trust level; only packages signed by the host-trusted
@@ -427,3 +430,4 @@ Authors theme, compose and add media to any page without code, on themes proven 
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, USER_STORIES, RELEASE charter, code and ticket history; the four open USER_STORIES items became MS-140; Azure hosting stories moved to Never | MAT-T384 |
 | 2026-11-30 | MAT-T462 source-to-sea pass: 10 renamed; bucket epic E7 "Docs match reality" (IDEA-T96) dissolved, its features moved into E5 as F5.4/F5.5 and closed wont-do; "Known bug fixes" reframed as "Pages render correctly and safely"; MS-140 requires MS-9 (IDEA-T202 requires IDEA-T94, IDEA-T95) | MAT-T469 |
+| 2026-11-30 | MAT-T477 owner story for MindAttic.Storage (M.MDIA-T52) | MAT-T477 |
