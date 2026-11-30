@@ -10,6 +10,8 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+**Place in the ecosystem:** a product (Apps) in the MindAttic ecosystem: the owner's CMS. It owns no platform concern: sign-in from MindAttic.Authentication, settings and keys from MindAttic.Vault, files from MindAttic.Storage, logging from MindAttic.Log.
+
 IdeaCms is a single-deployment Blazor Server CMS for .NET 10 that hosts many pages and goes live the moment a signed
 `.idea` package is uploaded, with no redeploy and no app restart. A Page is free-form markup, a Theme wraps it,
 Plugins add page-wide behaviour and Components render where their tag is placed; versions are whole numbers that
@@ -323,49 +325,46 @@ The admin panels, the ma-idea CLI, Monaco authoring, sign-in with password reset
   As a Maintainer, the engine ships with no known-vulnerable dependency, and the security floors cannot be silently reverted.
   Evidence: IDEA-US-J3, verified by `DeploymentPackagingTests.SecurityPinnedPackagesAreNotDowngraded`.
 
-### E5. Local-only runtime — IDEA-T94 — MS-9
-IdeaCms builds, deploys and runs from R: against local SQL Server, with the Azure code and infra removed (priority 900).
+### E5. Runs locally on the platform — IDEA-T94 — MS-9
+IdeaCms runs entirely on the owner's machine: installed from the shared run menu, local SQL Server, no cloud code, and docs that describe it as it is (priority 900).
 
-#### F5.1 Local deploy on R: — IDEA-T97 — MS-9
+#### F5.1 Installed like every app — IDEA-T97 — MS-9
 - **S5.1.1 IdeaCms on R:** — IDEA-T89 — MS-9
   Task: the shared run menu deploys Debug and Release to R:\MindAttic\Apps\IdeaCms and both launch.
 - **S5.1.2 IdeaCms C: cleanup** — IDEA-T90 — MS-9
   Task: the old C:\Apps\Ideas deploy is deleted once R: runs.
 
-#### F5.2 Local SQL Server — IDEA-T98 — MS-9
+#### F5.2 Local data store — IDEA-T98 — MS-9
 - **S5.2.1 Local SQL defaults** — IDEA-T104 — MS-9
   Task: CmsDbContextFactory, the host fallback and tools/*.ps1 point at local SQL Server, no az login.
 
-#### F5.3 Azure code removal — IDEA-T99 — MS-9
+#### F5.3 Cloud-free codebase — IDEA-T99 — MS-9
 - **S5.3.1 Remove Azure leftovers** — IDEA-T88 — MS-9
   Task: infra/provision.ps1, infra/migrate.ps1 and the production Azure Data Protection setup are removed.
 
-### E6. Known bug fixes — IDEA-T95 — MS-9
-The open real bugs in shipped code are fixed (priority 800).
+#### F5.4 Docs describe the local app — IDEA-T102 — MS-9
+- **S5.4.1 Overview matches the code** — IDEA-T20 — MS-9
+  Task: docs/overview.md (the former README) describes the local app, setup, usage and commands as they are now.
 
-#### F6.1 Page rendering fixes — IDEA-T100 — MS-9
+#### F5.5 Deployment docs current — IDEA-T103 — MS-9
+- **S5.5.1 Local deployment docs** — IDEA-T105 — MS-9
+  Task: DEPLOYMENT.md, DEV_LOGIN.md and the BIBLE describe the R: deploy and local SQL, Azure marked retired.
+
+### E6. Pages render correctly and safely — IDEA-T95 — MS-9
+Every public page renders as designed and refuses unsafe links (priority 800).
+
+#### F6.1 Public pages render correctly — IDEA-T100 — MS-9
 - **S6.1.1 Login page styling** — IDEA-T38 — MS-9
   Task: /login picks up the site fonts and styles.
 - **S6.1.2 Frontpage observer error** — IDEA-T49 — MS-9
   Task: the frontpage IntersectionObserver rootMargin uses px, so the page loads without an error.
 
-#### F6.2 URL safety — IDEA-T101 — MS-9
+#### F6.2 Unsafe links refused — IDEA-T101 — MS-9
 - **S6.2.1 Obfuscated script schemes** — IDEA-T7 — MS-9
   Task: IsUnsafeUrl strips control characters before its scheme check, with NUnit tests.
 
-### E7. Docs match reality — IDEA-T96 — MS-9
-The docs describe the local-only app deployed by the run menu, not Azure (priority 700).
-
-#### F7.1 Overview refresh — IDEA-T102 — MS-9
-- **S7.1.1 Overview matches the code** — IDEA-T20 — MS-9
-  Task: docs/overview.md (the former README) describes the local app, setup, usage and commands as they are now.
-
-#### F7.2 Deployment docs — IDEA-T103 — MS-9
-- **S7.2.1 Local deployment docs** — IDEA-T105 — MS-9
-  Task: DEPLOYMENT.md, DEV_LOGIN.md and the BIBLE describe the R: deploy and local SQL, Azure marked retired.
-
 ### E8. Authoring complete — IDEA-T202 — MS-140
-The last authoring stories: proven accessible themes, inline theme override, an editable brochure page and paste-to-asset media, then the 1.1 release.
+Authors theme, compose and add media to any page without code, on themes proven accessible; then 1.1 is polished and released. Starts after E5 and E6 (requires IDEA-T94, IDEA-T95).
 
 #### F8.1 Proven accessible themes — IDEA-T203 — MS-140
 - **S8.1.1 Automated theme contrast test** — IDEA-T204 — MS-140
@@ -412,14 +411,14 @@ The last authoring stories: proven accessible themes, inline theme override, an 
 - **Dependencies:** private MindAttic packages vendored in `lib/local-packages`; no known-vulnerable dependency.
 
 ## 6. Interfaces and dependencies
+- **Platform owners ([docs/ECOSYSTEM.md](../../docs/ECOSYSTEM.md)):** credentials and settings — MindAttic.Vault; sign-in and reset — MindAttic.Authentication; files and media — MindAttic.Storage; logging — MindAttic.Log; shipping — the shared run menu.
 - **Uses:** MindAttic.Authentication (sign-in, reset), MindAttic.Vault (settings and keys), MindAttic.Storage and
   MindAttic.Storage.Azure (media), MindAttic.Log (logging), the shared run menu in MindAttic.Agency (deploy to R:).
 - **Used by:** nothing in the workspace consumes IdeaCms as a library; its `.idea` packages and the `ma-idea` CLI are
   its contract for package authors.
 
 ## 7. Release sequence
-1. **MS-9 IdeaCms local 1.0** (active, `docs/RELEASE.md`): E5 local-only runtime, E6 known bug fixes, E7 docs match
-   reality.
+1. **MS-9 IdeaCms local 1.0** (active, `docs/RELEASE.md`): E5 runs locally on the platform, E6 pages render correctly and safely.
 2. **MS-140 IdeaCms 1.1: authoring complete** (planned): E8, ending with F8.5 polish and release. Reaching it
    finishes the product.
 
@@ -427,3 +426,4 @@ The last authoring stories: proven accessible themes, inline theme override, an 
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, USER_STORIES, RELEASE charter, code and ticket history; the four open USER_STORIES items became MS-140; Azure hosting stories moved to Never | MAT-T384 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 10 renamed; bucket epic E7 "Docs match reality" (IDEA-T96) dissolved, its features moved into E5 as F5.4/F5.5 and closed wont-do; "Known bug fixes" reframed as "Pages render correctly and safely"; MS-140 requires MS-9 (IDEA-T202 requires IDEA-T94, IDEA-T95) | MAT-T469 |

@@ -1,4 +1,4 @@
-﻿---
+---
 layer: release
 status: living
 ---
@@ -32,9 +32,8 @@ Also expected (reviewed by hand, not a tracked check): no Azure SQL / Key Vault 
 ## 4. Epics, in priority order
 | Priority | Epic (ticket) | What it delivers | Features |
 |---|---|---|---|
-| 900 | IDEA-T94 Local-only runtime | Builds, deploys and runs from R: on local SQL, Azure code gone | IDEA-T97 Local deploy on R: (990), IDEA-T98 Local SQL Server (980), IDEA-T99 Azure code removal (970) |
-| 800 | IDEA-T95 Known bug fixes | The open real bugs in shipped code | IDEA-T100 Page rendering fixes (890), IDEA-T101 URL safety (880) |
-| 700 | IDEA-T96 Docs match reality | docs/overview.md and deployment docs describe the local app | IDEA-T102 Overview refresh (790), IDEA-T103 Deployment docs (780) |
+| 900 | IDEA-T94 Runs locally on the platform | Installed from the run menu, local SQL, no cloud code, docs as it is | IDEA-T97 Installed like every app (990), IDEA-T98 Local data store (980), IDEA-T99 Cloud-free codebase (970), IDEA-T102 Docs describe the local app (790), IDEA-T103 Deployment docs current (780) |
+| 800 | IDEA-T95 Pages render correctly and safely | Every public page renders as designed and refuses unsafe links | IDEA-T100 Public pages render correctly (890), IDEA-T101 Unsafe links refused (880) |
 
 The whole product, including what is already built and the milestone after this one (MS-140, IdeaCms 1.1:
 authoring complete, epic IDEA-T202 at 600), is in [SPEC.md](SPEC.md).
@@ -65,3 +64,4 @@ IDEA-T49; IDEA-T101 = IDEA-T7; IDEA-T102 = IDEA-T20; IDEA-T103 = IDEA-T105.
   new tasks 2 (IDEA-T104, IDEA-T105).
 - 2026-11-30 — MAT-T360 consolidation (MAT-T384): 9 open → done 0, superseded 0, wont-do 0, kept 9 (IDEA-T20 and
   IDEA-T102 retargeted at docs/overview.md); spec: built 75, active 9 tasks, next milestone 5 stories (MS-140).
+- 2026-11-30 — MAT-T462 source-to-sea pass (MAT-T469): epics renamed to outcomes; the docs bucket IDEA-T96 dissolved into IDEA-T94.
