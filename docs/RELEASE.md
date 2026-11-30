@@ -34,18 +34,19 @@ Also expected (reviewed by hand, not a tracked check): no Azure SQL / Key Vault 
 |---|---|---|---|
 | 900 | IDEA-T94 Local-only runtime | Builds, deploys and runs from R: on local SQL, Azure code gone | IDEA-T97 Local deploy on R: (990), IDEA-T98 Local SQL Server (980), IDEA-T99 Azure code removal (970) |
 | 800 | IDEA-T95 Known bug fixes | The open real bugs in shipped code | IDEA-T100 Page rendering fixes (890), IDEA-T101 URL safety (880) |
-| 700 | IDEA-T96 Docs match reality | README and deployment docs describe the local app | IDEA-T102 README refresh (790), IDEA-T103 Deployment docs (780) |
+| 700 | IDEA-T96 Docs match reality | docs/overview.md and deployment docs describe the local app | IDEA-T102 Overview refresh (790), IDEA-T103 Deployment docs (780) |
+
+The whole product, including what is already built and the milestone after this one (MS-140, IdeaCms 1.1:
+authoring complete, epic IDEA-T202 at 600), is in [SPEC.md](SPEC.md).
 
 Tasks: IDEA-T97 = IDEA-T89 then IDEA-T90; IDEA-T98 = IDEA-T104; IDEA-T99 = IDEA-T88; IDEA-T100 = IDEA-T38,
 IDEA-T49; IDEA-T101 = IDEA-T7; IDEA-T102 = IDEA-T20; IDEA-T103 = IDEA-T105.
 
 ## 5. Out of scope (not before this milestone)
-- Public hosting anywhere (Hetzner move MAT-T246 / IDEA-T75..T77, any Azure redeploy) — the app is local-only now;
-  a hosting move is its own future milestone.
-- The public hourly-reset demo and its Key Vault demo credentials / Turnstile reveal — the demo deployment is gone.
-- Broad unit-test backfill for untested classes (the 2026-10-14 coverage audit) — nice-to-have, not a finish line.
-- Open-ended sweeps: exhaustive bug hunts, "/simplify" cleanups, "run the whole suite until green" loops.
-- New citizens, new admin panels, new package formats.
+- The four remaining authoring stories (theme contrast test, inline theme override, `/ideas` as a Data page,
+  paste-to-asset media) wait for MS-140.
+- Permanent exclusions (public hosting, the public demo, server moves, test backfill, open-ended sweeps, new citizen
+  kinds or package formats) are on the spec's **Never in the product** list (SPEC.md §2.2).
 
 ## 6. Current verified state
 - Shared run menu adopted: `run.ps1` on `Invoke-AppRun` deploys to `R:\MindAttic\Apps\IdeaCms` (a042c62, MAT-T306).
@@ -62,3 +63,5 @@ IDEA-T49; IDEA-T101 = IDEA-T7; IDEA-T102 = IDEA-T20; IDEA-T103 = IDEA-T105.
 - Triage: 34 open (excluding the job ticket IDEA-T93) → done 1 (IDEA-T25), duplicate 0, wont-do 26 (test-coverage
   backfill, demo/Key Vault, open-ended sweeps, Hetzner move IDEA-T75..T77), kept 7 (IDEA-T7 and IDEA-T49 reworded),
   new tasks 2 (IDEA-T104, IDEA-T105).
+- 2026-11-30 — MAT-T360 consolidation (MAT-T384): 9 open → done 0, superseded 0, wont-do 0, kept 9 (IDEA-T20 and
+  IDEA-T102 retargeted at docs/overview.md); spec: built 71, active 9 tasks, next milestone 5 stories (MS-140).

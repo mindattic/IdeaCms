@@ -2,6 +2,8 @@
 
 A single-deployment Blazor CMS for .NET 10: upload a .idea package and a page, theme, plugin or component goes live at once, with no redeploy and no app restart.
 
+**Scope.** The complete product, every epic, feature and story built or still to build, is [SPEC.md](SPEC.md); the current finish line (milestone MS-9, IdeaCms local 1.0) is [RELEASE.md](RELEASE.md). Azure hosting and the public demo described below were retired on 2026-11-26; IdeaCms now runs locally from `R:\MindAttic\Apps\IdeaCms` (IDEA-T20 brings this page up to date).
+
 [![C#](https://img.shields.io/badge/language-C%23-239120)](../src) [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)](../src/IdeaCms.Blazor/IdeaCms.Blazor.csproj) [![Blazor Server](https://img.shields.io/badge/Blazor-InteractiveServer-5C2D91)](../src/IdeaCms.Blazor) [![Azure App Service](https://img.shields.io/badge/hosted%20on-Azure%20App%20Service-0078D4)](DEPLOYMENT.md) [![Status](https://img.shields.io/badge/status-live-2ea44f)](https://mindattic-ideas-demo.azurewebsites.net)
 
 ![The IdeaCms brochure page, served by Ideas itself on the company site](images/ideas-brochure.png)
