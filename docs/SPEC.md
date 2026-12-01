@@ -429,5 +429,5 @@ Authors theme, compose and add media to any page without code, on themes proven 
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, USER_STORIES, RELEASE charter, code and ticket history; the four open USER_STORIES items became MS-140; Azure hosting stories moved to Never | MAT-T384 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 10 renamed; bucket epic E7 "Docs match reality" (IDEA-T96) dissolved, its features moved into E5 as F5.4/F5.5 and closed wont-do; "Known bug fixes" reframed as "Pages render correctly and safely"; MS-140 requires MS-9 (IDEA-T202 requires IDEA-T94, IDEA-T95) | MAT-T469 |
+| 2026-11-30 | MAT-T462 single-source pass: 10 renamed; bucket epic E7 "Docs match reality" (IDEA-T96) dissolved, its features moved into E5 as F5.4/F5.5 and closed wont-do; "Known bug fixes" reframed as "Pages render correctly and safely"; MS-140 requires MS-9 (IDEA-T202 requires IDEA-T94, IDEA-T95) | MAT-T469 |
 | 2026-11-30 | MAT-T477 owner story for MindAttic.Storage (M.MDIA-T52) | MAT-T477 |
