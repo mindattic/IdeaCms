@@ -46,7 +46,7 @@ builder.Configuration
 builder.Services.AddMindAtticVault(builder.Configuration);
 
 // Connection string resolves through config/env (Vault-compatible). With none configured (a developer
-// machine) it is the shared development database in Azure, opened with the developer's `az login`;
+// machine) it falls back to the local SQL Server development database;
 // the deployed sites always set ConnectionStrings__IdeaCms (infra/main.bicep).
 var connectionString =
     builder.Configuration.GetConnectionString("IdeaCms")

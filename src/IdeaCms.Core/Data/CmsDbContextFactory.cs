@@ -10,13 +10,12 @@ namespace IdeaCms.Core.Data;
 public sealed class CmsDbContextFactory : IDesignTimeDbContextFactory<CmsDbContext>
 {
     /// <summary>
-    /// The development database: <c>IdeaCmsDev</c> on the MindAttic Azure SQL server, opened with the
-    /// developer's own <c>az login</c> (no secret in the string, no local SQL Server). Used only when no
-    /// <c>ConnectionStrings:IdeaCms</c> is configured; the deployed sites always set their own.
+    /// The development database: <c>IdeaCmsDev</c> on the developer's own local SQL Server. Used only when
+    /// no <c>ConnectionStrings:IdeaCms</c> is configured; the deployed sites always set their own.
     /// </summary>
     public const string DevelopmentConnectionString =
-        "Server=tcp:sql-mindattic-f65744.database.windows.net,1433;Database=IdeaCmsDev;" +
-        "Authentication=Active Directory Default;Encrypt=True;Connect Timeout=60;MultipleActiveResultSets=True;";
+        "Server=(localdb)\\MSSQLLocalDB;Database=IdeaCmsDev;Integrated Security=True;TrustServerCertificate=True;" +
+        "Encrypt=False;MultipleActiveResultSets=True;Connect Timeout=60;";
 
     public CmsDbContext CreateDbContext(string[] args)
     {
