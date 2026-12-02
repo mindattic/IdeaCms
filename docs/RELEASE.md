@@ -53,8 +53,10 @@ IDEA-T49; IDEA-T101 = IDEA-T7; IDEA-T102 = IDEA-T20; IDEA-T103 = IDEA-T105.
 - MindAttic.Storage 1.0.0 replaced MindAttic.Media (f84c0ac); Vault 7.0.0 and Log 3.0.0 vendored (5e1c0ea, 48ef31d).
 - Recent bug fixes landed: IDEA-T78..T87 (packer settings, forwarded headers, PageHost admin slug, seeders keep
   stored content, TabBoard z-index).
-- Not yet true: `R:\MindAttic\Apps\IdeaCms` has not been deployed; `C:\Apps\Ideas` still exists;
-  `CmsDbContextFactory` and `tools/*.ps1` still default to Azure SQL; `infra/` still holds Azure provisioning.
+- Both builds now land and launch from the shared run menu: `run.ps1 -Redeploy` deploys
+  `R:\MindAttic\Apps\IdeaCms\Debug` and `\Release`, and each answers `/_health` 200 (IDEA-T89).
+- Not yet true: `C:\Apps\Ideas` still exists; `CmsDbContextFactory` and `tools/*.ps1` still default to Azure SQL;
+  `infra/` still holds Azure provisioning.
 
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README/BIBLE/docs/tickets; Legion vote: Approve, 9/9 voters (plurality quorum
