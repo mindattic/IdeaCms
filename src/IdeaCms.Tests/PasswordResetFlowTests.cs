@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Security.Cryptography;
 using Bunit;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -11,6 +12,9 @@ using MindAttic.Authentication.Options;
 using MindAttic.Authentication.Secrets;
 using MindAttic.Authentication.Services;
 using IdeaCms.Core.Data;
+using IdeaCms.Core.Discovery;
+using IdeaCms.Core.Sites;
+using MindAttic.Ideas.Abstractions;
 
 namespace IdeaCms.Tests;
 
@@ -41,6 +45,14 @@ public class PasswordResetFlowTests
     private sealed class NoAudit : IAuthAuditWriter
     {
         public Task WriteAsync(AuthAuditEntry entry, CancellationToken ct = default) => Task.CompletedTask;
+    }
+
+    private sealed class InMemoryFactory(string dbName) : IDbContextFactory<CmsDbContext>
+    {
+        private readonly DbContextOptions<CmsDbContext> _opts =
+            new DbContextOptionsBuilder<CmsDbContext>().UseInMemoryDatabase(dbName).Options;
+        public CmsDbContext CreateDbContext() => new(_opts);
+        public Task<CmsDbContext> CreateDbContextAsync(CancellationToken ct = default) => Task.FromResult(CreateDbContext());
     }
 
     private static DirectoryInfo RepoRoot()
@@ -126,7 +138,13 @@ public class PasswordResetFlowTests
         var token = Uri.UnescapeDataString(link.Query.TrimStart('?').Split('&').Single(p => p.StartsWith("token=", StringComparison.Ordinal))["token=".Length..]);
 
         // Following the link renders the page with the token in the form that posts to the confirm endpoint.
+        // ResetPassword.razor also resolves the site's theme CSS (IDEA-T214), the same as the real app's
+        // DI container provides: an IDbContextFactory, ISiteResolver, IContentCatalog and IHttpContextAccessor.
         using var ctx = new Bunit.TestContext();
+        ctx.Services.AddSingleton<IDbContextFactory<CmsDbContext>>(new InMemoryFactory($"reset-theme-{Guid.NewGuid():N}"));
+        ctx.Services.AddSingleton<ISiteResolver>(new SiteResolver());
+        ctx.Services.AddSingleton<IContentCatalog>(new ContentCatalog(new DefaultTypeResolver()));
+        ctx.Services.AddSingleton<IHttpContextAccessor>(new HttpContextAccessor());
         ctx.Services.GetRequiredService<NavigationManager>().NavigateTo($"{options.ResetPath}{link.Query}");
         var cut = ctx.Render(b => { b.OpenComponent(0, ResetPageType()); b.CloseComponent(); });
         var form = cut.Find("form");
