@@ -16,7 +16,7 @@ IdeaCms is a single-deployment Blazor Server CMS for .NET 10 that hosts many pag
 `.idea` package is uploaded, with no redeploy and no app restart. A Page is free-form markup, a Theme wraps it,
 Plugins add page-wide behaviour and Components render where their tag is placed; versions are whole numbers that
 coexist, and a bad reference degrades to a placeholder, never a crash. It is the owner's own CMS, run as an internal
-app from `R:\MindAttic\Apps\IdeaCms` against local SQL Server. The finished product is the 1.1 CMS: everything in
+app from `<Release folder>\IdeaCms\` against local SQL Server. The finished product is the 1.1 CMS: everything in
 `docs/USER_STORIES.md` built, local-only, documented and signed off.
 
 ## 2. Scope boundary
@@ -330,7 +330,7 @@ IdeaCms runs entirely on the owner's machine: installed from the shared run menu
 
 #### F5.1 Installed like every app — IDEA-T97 — MS-9
 - **S5.1.1 IdeaCms on R:** — IDEA-T89 — MS-9
-  Task: the shared run menu deploys Debug and Release to R:\MindAttic\Apps\IdeaCms and both launch.
+  Task: the shared run menu deploys Release to <Release folder>\IdeaCms\ and it launches; Run Debug runs from the repo.
 - **S5.1.2 IdeaCms C: cleanup** — IDEA-T90 — MS-9
   Task: the old C:\Apps\Ideas deploy is deleted once R: runs.
 
@@ -398,7 +398,7 @@ Authors theme, compose and add media to any page without code, on themes proven 
 - **S8.5.1 IdeaCms 1.1 release** — IDEA-T212 — MS-140
   As the owner, I want IdeaCms 1.1 polished, documented and deployed, so that the finished CMS is what I run every day.
   Acceptance:
-  - Given every 1.1 story is closed, when Release is deployed from the run menu, then it starts from R:\MindAttic\Apps\IdeaCms\Release against local SQL.
+  - Given every 1.1 story is closed, when Release is deployed from the run menu, then it starts from <Release folder>\IdeaCms\ against local SQL.
   - Given the docs, when read, then overview, BIBLE, SPEC and USER_STORIES describe 1.1 with no stale statement.
   - Given the owner runs the 1.1 flows, when satisfied, then they sign off the milestone.
 

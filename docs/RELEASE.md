@@ -14,7 +14,7 @@ goes live at once, with no redeploy and no app restart. It is the owner's own CM
 
 ## 2. The milestone: IdeaCms local 1.0 {#milestone}
 - **Milestone:** MS-9, "IdeaCms local 1.0"
-- **Published means:** internal tool on `R:\MindAttic\Apps\IdeaCms\Debug` and `\Release`, deployed by the shared
+- **Published means:** internal tool on `<Release folder>\IdeaCms\` (one flat Release build), deployed by the shared
   run menu (`run.ps1` / `run.bat`), against local SQL Server.
 - **The natural stopping point:** Azure was decommissioned on 2026-11-26 (MAT-T297), so the web apps, Azure SQL,
   Blob, Key Vault and the public demo are gone. The CMS itself is feature-complete (USER_STORIES: 77 done). The
@@ -23,7 +23,7 @@ goes live at once, with no redeploy and no app restart. It is the owner's own CM
 
 ## 3. Done when (acceptance checks)
 1. build — `IdeaCms.slnx` builds clean on main.
-2. exists — `R:\MindAttic\Apps\IdeaCms\Release` holds the deployed IdeaCms.Blazor build (and `\Debug`).
+2. exists — `<Release folder>\IdeaCms\` holds the deployed IdeaCms.Blazor Release build.
 3. signoff — the owner runs Release from the menu, signs in at `/login`, edits a page in `/admin` and uploads a `.idea`.
 
 Also expected (reviewed by hand, not a tracked check): no Azure SQL / Key Vault / Blob default left in `src/`,
@@ -48,7 +48,7 @@ IDEA-T49; IDEA-T101 = IDEA-T7; IDEA-T102 = IDEA-T20; IDEA-T103 = IDEA-T105.
   kinds or package formats) are on the spec's **Never in the product** list (SPEC.md §2.2).
 
 ## 6. Current verified state
-- Shared run menu adopted: `run.ps1` on `Invoke-AppRun` deploys to `R:\MindAttic\Apps\IdeaCms` (a042c62, MAT-T306).
+- Shared run menu adopted: `run.ps1` on `Invoke-AppRun` deploys to `<Release folder>\IdeaCms\` (a042c62, MAT-T306; flat Release only since MAT-T550).
 - Development config points at local SQL Server (8adcf64, IDEA-T79); nuget restore uses only vendored packages (a0cd8cd).
 - MindAttic.Storage 1.0.0 replaced MindAttic.Media (f84c0ac); Vault 7.0.0 and Log 3.0.0 vendored (5e1c0ea, 48ef31d).
 - Recent bug fixes landed: IDEA-T78..T87 (packer settings, forwarded headers, PageHost admin slug, seeders keep
