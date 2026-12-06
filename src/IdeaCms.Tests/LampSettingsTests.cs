@@ -68,7 +68,6 @@ public class LampSettingsTests
             "packages" when parts[1] == "packagesDirs" => "IdeaCms:PackagesDirs:0",
             "packages" => $"IdeaCms:Packages:{parts[1]}",
             "media" when parts[1] == "provider" => "Media:Provider",
-            "media" => $"Media:Azure:{parts[1]}",
             "auth" => $"MindAttic:Auth:{string.Join(':', parts[1..])}",
             _ => throw new ArgumentException(path),
         };
@@ -77,7 +76,7 @@ public class LampSettingsTests
     private static (JsonNode Value, string Expected) Distinct(SettingField field) => field.Kind switch
     {
         SettingKind.Bool => (JsonValue.Create(!(field.Default?.GetValue<bool>() ?? false))!, (!(field.Default?.GetValue<bool>() ?? false)).ToString().ToLowerInvariant()),
-        SettingKind.Integer => (JsonValue.Create(field.Name.Contains("signedUrlMinutes") ? 77 : 4242)!, field.Name.Contains("signedUrlMinutes") ? "77" : "4242"),
+        SettingKind.Integer => (JsonValue.Create(4242)!, "4242"),
         SettingKind.Decimal => (JsonValue.Create(4.5)!, "4.5"),
         SettingKind.TimeSpan => (JsonValue.Create("01:23:45")!, "01:23:45"),
         SettingKind.StringList => (new JsonArray(JsonValue.Create(@"D:\pkgs")), @"D:\pkgs"),
@@ -112,17 +111,15 @@ public class LampSettingsTests
         var s = IdeaCmsSettings.Load(Config(new()
         {
             ["IdeaCms:Packages:OverwriteVersionConflicts"] = "false",
-            ["Media:Provider"] = "azure",
-            ["Media:Azure:ContainerName"] = "assets",
-            ["Media:Azure:SignedUrlMinutes"] = "15",
+            ["Media:Provider"] = "local",
             ["MindAttic:Auth:Mfa:RequireForAdmin"] = "true",
             ["MindAttic:Auth:Reset:PublicBaseUrl"] = "https://localhost:7207",
         }), Store());
-        Assert.That((s.Packages.OverwriteVersionConflicts, s.Media.Provider, s.Media.ContainerName, s.Media.SignedUrlMinutes),
-            Is.EqualTo((false, "azure", "assets", 15)));
+        Assert.That((s.Packages.OverwriteVersionConflicts, s.Media.Provider),
+            Is.EqualTo((false, "local")));
         Assert.That((s.Auth.Mfa.RequireForAdmin, s.Auth.Reset.PublicBaseUrl), Is.EqualTo((true, "https://localhost:7207")));
-        var again = IdeaCmsSettings.Load(Config(new() { ["Media:Provider"] = "local" }), Store());
-        Assert.That(again.Media.Provider, Is.EqualTo("azure"), "the Vault file wins once it exists");
+        var again = IdeaCmsSettings.Load(Config(new() { ["Media:Provider"] = "other" }), Store());
+        Assert.That(again.Media.Provider, Is.EqualTo("local"), "the Vault file wins once it exists");
     }
 
     [Test]
@@ -131,7 +128,7 @@ public class LampSettingsTests
         var s = IdeaCmsSettings.Load(Config(new()), Store());
         Assert.That(s.Packages.OverwriteVersionConflicts, Is.True, "appsettings.json shipped true");
         Assert.That(s.Auth.Mfa.RequireForAdmin, Is.False, "MFA for admins is off for now (M.IDEA-§4.3)");
-        Assert.That((s.Media.Provider, s.Media.ContainerName, s.Media.SignedUrlMinutes), Is.EqualTo(("local", "media", 60)));
+        Assert.That(s.Media.Provider, Is.EqualTo("local"));
     }
 
     [Test]
@@ -139,27 +136,27 @@ public class LampSettingsTests
     {
         var builder = new ConfigurationBuilder()
             .AddJsonStream(new MemoryStream("{}"u8.ToArray()))
-            .AddInMemoryCollection(new Dictionary<string, string?> { ["Media:Provider"] = "azure" });
+            .AddInMemoryCollection(new Dictionary<string, string?> { ["Media:Provider"] = "other" });
         IdeaCmsSettings.Load(Config(new()), Store()).AddTo(builder);
         var config = builder.Build();
-        Assert.That(config["Media:Provider"], Is.EqualTo("azure"), "a later source (App Service setting) beats the Vault projection");
-        Assert.That(config["Media:Azure:ContainerName"], Is.EqualTo("media"), "Vault supplies what nothing later overrides");
+        Assert.That(config["Media:Provider"], Is.EqualTo("other"), "a later source (App Service setting) beats the Vault projection");
+        Assert.That(config["IdeaCms:Packages:OverwriteVersionConflicts"], Is.Not.Null, "Vault supplies what nothing later overrides");
     }
 
     [Test]
     public void DeployedAppConfigurationValuesWin()
     {
         Store().Save(new IdeaCmsSettings());
-        var s = IdeaCmsSettings.Load(Config(new() { ["MindAttic:Settings:IdeaCms:media:provider"] = "azure" }), Store());
-        Assert.That(s.Media.Provider, Is.EqualTo("azure"));
+        var s = IdeaCmsSettings.Load(Config(new() { ["MindAttic:Settings:IdeaCms:media:provider"] = "other" }), Store());
+        Assert.That(s.Media.Provider, Is.EqualTo("other"));
     }
 
     [Test]
     public void ManifestCoversEveryAppLevelSettingAndNoSecrets()
     {
         var names = Manifest.AllFields().Select(f => f.Name).ToList();
-        Assert.That(names, Does.Contain("MindAttic:Settings:IdeaCms:media:blobServiceUri").And.Not.Contain("MindAttic:Settings:IdeaCms:media:connectionString"));
-        Assert.That(Leaves().Count(), Is.GreaterThan(35), "packages + media + every auth option");
+        Assert.That(names, Does.Contain("MindAttic:Settings:IdeaCms:media:provider").And.Not.Contain("MindAttic:Settings:IdeaCms:media:connectionString"));
+        Assert.That(Leaves().Count(), Is.GreaterThan(25), "packages + media + every auth option");
     }
 
     [Test]

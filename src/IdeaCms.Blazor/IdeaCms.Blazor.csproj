@@ -29,11 +29,6 @@
     <PackageReference Include="Azure.Identity" Version="1.21.0" />
     <PackageReference Include="Azure.Extensions.AspNetCore.DataProtection.Blobs" Version="1.5.3" />
     <PackageReference Include="Azure.Extensions.AspNetCore.DataProtection.Keys" Version="1.6.3" />
-    <!-- Azure Blob backing for the media store, selected at runtime by Media:Provider=azure.
-         Large assets (video above all) belong in blob storage, not a varbinary column: /_media/{uid}
-         then 302s to a short-lived SAS URL and Azure serves the Range requests. -->
-    <PackageReference Include="MindAttic.Storage.Azure" Version="1.0.0" />
-    <ProjectReference Include="..\..\..\MindAttic.Storage\src\MindAttic.Storage.Azure\MindAttic.Storage.Azure.csproj" Condition="'$(Configuration)' == 'Debug' AND Exists('..\..\..\MindAttic.Storage\src\MindAttic.Storage.Azure\MindAttic.Storage.Azure.csproj')" />
     <!-- A compiled Page Idea (the MindAttic front page), consumed as an RCL NuGet. Its static web
          assets serve at _content/MindAttic.Ideas.Page.Frontpage/; Abstractions is host-provided. -->
     <PackageReference Include="MindAttic.Ideas.Page.Frontpage" Version="1.0.0" />

@@ -217,7 +217,7 @@ Signed .idea packages install idempotently with whole-number versions, pinned or
 Managed media, idealist export and import between environments, and one deployment serving several domains.
 
 #### F3.1 Media storage — IDEA-T164 — built
-The Azure Blob provider (S3.1.1, S3.1.2) stays in code through MindAttic.Storage.Azure but has no live account since 2026-11-26; local disk is the store in use.
+The Azure Blob provider (S3.1.1, S3.1.2) was removed with MindAttic.Storage.Azure (IDEA-T213); local disk through MindAttic.Storage is the only store.
 - **S3.1.1 Pluggable media provider** — IDEA-T165 — built
   As an Operator, I can point the CMS at Azure Blob Storage by setting `Media:Provider=azure` (plus `Media:Azure:ConnectionString` or `BlobServiceUri`), and every page keeps working untouched, because `/_media/{uid}` is the contract. An unknown provider or Azure without credentials fails at startup.
   Evidence: IDEA-US-I1, verified by `MediaProviderSetupTests.NoConfiguration_KeepsTheLocalDiskStore`, `ProviderAzure_ReplacesTheStoreAndRegistersASigner`, `ProviderAzure_CarriesSignedUrlLifetimeThroughToTheEndpointOptions`, `ProviderAzure_WithoutCredentials_FailsClosed`, `UnknownProvider_FailsClosed`.

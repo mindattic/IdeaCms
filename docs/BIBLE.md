@@ -361,12 +361,9 @@ In a Data page body, a citizen is placed with a PascalCase HTML tag:
   host must never choose the tenant. Enable it only after populating `KnownProxies`.
 
 ### 4.11 Media {#M.IDEA-§4.11}
-- A page references an asset only by `/_media/{uid}`. `Media:Provider` chooses the store — `local`
-  (default) or `azure` — without changing any markup or row. Azure needs
-  `Media:Azure:ConnectionString` or `BlobServiceUri` (via Vault); without them startup fails closed.
-- When a store can mint a URL, `/_media/{uid}` 302s to a short-lived SAS (or, with `PublicRead` +
-  `PublicBaseUri`, a plain cacheable URL) and blob storage serves Range requests; otherwise the app
-  streams with `Accept-Ranges`/206, an ETag from the stored SHA-256 (304 on match), `Last-Modified`,
+- A page references an asset only by `/_media/{uid}`. The store is local disk through
+  MindAttic.Storage (`Media:Provider=local`, the only provider; anything else fails startup closed).
+- `/_media/{uid}` streams from disk with `Accept-Ranges`/206, an ETag from the stored SHA-256 (304 on match), `Last-Modified`,
   and `Cache-Control`. `image/`, `text/`, `video/`, `audio/` and PDF are inline dispositions.
 - Uploads hash in flight over one sequential pass and spill past `InlineThresholdBytes` (2 MB); memory
   is bounded by the threshold, not the file.

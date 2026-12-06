@@ -60,10 +60,8 @@ builder.Services.AddIdeaCms(
     typeof(Program).Assembly,
     typeof(MindAttic.Ideas.Page.Frontpage.V1).Assembly);
 
-// --- Media store (M.IDEA-§4.11): local disk by default, Azure Blob when Media:Provider=azure. AddIdeaCms
-//     already registered the local store; the Azure registration replaces it. The page-facing contract
-//     is /_media/{uid} either way, so switching the backing store changes no page markup. Blob-backed
-//     media serves via a short-lived SAS redirect, which is what gives video working Range/seek. ---
+// --- Media store (M.IDEA-§4.11): local disk through MindAttic.Storage (Azure Blob is gone, IDEA-T213).
+//     The page-facing contract is /_media/{uid}. ---
 var mediaRoot = Path.Combine(builder.Environment.ContentRootPath, "media");
 builder.Services.AddConfiguredMediaStore<CmsDbContext>(builder.Configuration, mediaRoot);
 

@@ -42,23 +42,9 @@ public sealed class IdeaCmsSettings
 
     public sealed class MediaSettings
     {
-        [Setting("Provider", Group = "Media storage", Order = 1, Help = "local keeps media on disk; azure streams it to Blob Storage (credentials in Vault's Media credentials).")]
-        [SettingChoices("local", "azure")]
+        [Setting("Provider", Group = "Media storage", Order = 1, Help = "local keeps media on disk under the app's media folder.")]
+        [SettingChoices("local")]
         public string Provider { get; set; } = MediaProviderSetup.DefaultProvider;
-
-        [Setting("Blob container", Group = "Media storage", Order = 2)]
-        public string ContainerName { get; set; } = "media";
-
-        [Setting("Signed URL lifetime (minutes)", Group = "Media storage", Order = 3)]
-        [SettingRange(1, 10080)]
-        public int SignedUrlMinutes { get; set; } = 60;
-
-        [Setting("Public read container", Group = "Media storage", Order = 4, Help = "On when the container allows anonymous reads: plain, CDN-cacheable URLs instead of a SAS.")]
-        public bool PublicRead { get; set; }
-
-        [Setting("Blob service URI", Group = "Media storage", Order = 5, Help = "https://<account>.blob.core.windows.net, signed in with DefaultAzureCredential. Empty when a connection string is used.")]
-        [UrlSetting]
-        public string? BlobServiceUri { get; set; }
     }
 
     /// <summary>
@@ -78,7 +64,6 @@ public sealed class IdeaCmsSettings
             if (configuration["IdeaCms:Packages:StorageRoot"] is { Length: > 0 } sr) s.Packages.StorageRoot = sr;
             if (configuration.GetSection("IdeaCms:PackagesDirs").Get<string[]>() is { Length: > 0 } dirs) s.Packages.PackagesDirs = [.. dirs];
             configuration.GetSection("Media").Bind(s.Media);
-            configuration.GetSection("Media:Azure").Bind(s.Media);
             if (configuration.GetSection(MindAtticAuthSettings.LegacySection).Exists())
             {
                 var auth = MindAtticAuthSettings.FromConfiguration(configuration);
@@ -98,13 +83,9 @@ public sealed class IdeaCmsSettings
         {
             ["IdeaCms:Packages:OverwriteVersionConflicts"] = Packages.OverwriteVersionConflicts ? "true" : "false",
             ["Media:Provider"] = Media.Provider,
-            ["Media:Azure:ContainerName"] = Media.ContainerName,
-            ["Media:Azure:SignedUrlMinutes"] = Media.SignedUrlMinutes.ToString(System.Globalization.CultureInfo.InvariantCulture),
-            ["Media:Azure:PublicRead"] = Media.PublicRead ? "true" : "false",
         };
         if (!string.IsNullOrWhiteSpace(Packages.StorageRoot)) keys["IdeaCms:Packages:StorageRoot"] = Packages.StorageRoot;
         for (var i = 0; i < Packages.PackagesDirs.Count; i++) keys[$"IdeaCms:PackagesDirs:{i}"] = Packages.PackagesDirs[i];
-        if (!string.IsNullOrWhiteSpace(Media.BlobServiceUri)) keys["Media:Azure:BlobServiceUri"] = Media.BlobServiceUri;
         Flatten(keys, MindAtticAuthSettings.LegacySection, JsonSerializer.SerializeToElement(Auth));
         return keys;
     }
