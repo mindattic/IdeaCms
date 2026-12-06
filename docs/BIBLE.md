@@ -4,7 +4,7 @@ project: IdeaCms
 code: M.IDEA
 layer: bible
 status: living
-updated: 2026-10-03
+updated: 2026-12-06
 ---
 
 # IdeaCms — Project Bible
@@ -15,9 +15,9 @@ updated: 2026-10-03
 
 ## 1. The one sentence {#M.IDEA-§1}
 
-IdeaCms is a **single-deployment Blazor CMS** — one App Service, one app pool, one
+IdeaCms is a **single-deployment Blazor CMS** — one app, one process, one
 database — that hosts *many* pages and goes live the moment you upload a `.idea` zip, with **no
-redeploy and no app-pool restart**.
+redeploy and no app restart**.
 
 ## 2. The product promise {#M.IDEA-§2}
 
@@ -72,7 +72,8 @@ convention, and it is live. The four kinds derive from one shared root `IdeaBase
 - **NOT a brace-token language.** `{{ … }}` is not part of the composition grammar; the tag form is
   ([§4.4](#M.IDEA-§4.4)).
 - **NOT a sandbox or showroom host.** Nothing in the product resets or deletes a site's content on a
-  timer. A demo is a separate, vanilla deployment with its own database ([M.IDEA-LAW-11](#M.IDEA-LAW-11)).
+  timer. A demo is a separate, vanilla deployment with its own database ([M.IDEA-LAW-11](#M.IDEA-LAW-11));
+  the hosted public demo was retired with Azure on 2026-11-26.
 - **NOT a by-type settings layer.** There is no "settings for every instance of citizen X"; settings
   belong to one instance ([§4.5](#M.IDEA-§4.5)).
 - **"Idea" is NOT a content kind.** It names the shared base `IdeaBase`, the `.idea` package, and
@@ -137,8 +138,9 @@ convention, and it is live. The four kinds derive from one shared root `IdeaBase
 - **`library/`** — the first-party citizen library (`library/IdeaCms.Library.slnx`); builds
   independently of the CMS and references only `src/IdeaCms.Abstractions`
   (`Private=false`, `ExcludeAssets=runtime`). Its own canon is `library/docs/BIBLE.md` (code MAIL).
-- **`infra/`** — Bicep for the Azure estate; **`.github/workflows/`** — `azure-deploy.yml` and
-  `demo-reset.yml` ([§4.14](#M.IDEA-§4.14)); **`seed/`** — the company site's `.idealist` and the demo's
+- **`run.bat` / `run.ps1`** — the run menu that deploys locally ([§4.14](#M.IDEA-§4.14)); **`infra/`** and
+  **`.github/workflows/`** `azure-deploy.yml` / `demo-reset.yml` — retired Azure leftovers, unused
+  (`docs.yml` publishes the brochure); **`seed/`** — the company site's `.idealist` and the demo's
   front page.
 
 ### 4.2 Domain model — the NOUNS {#M.IDEA-§4.2}
@@ -370,7 +372,7 @@ In a Data page body, a citizen is placed with a PascalCase HTML tag:
 - `--extract-media` lifts inline base64 out of bodies (→ `<Component.MediaImage uid="…" />`) and
   stylesheets (→ `/_media/{uid}`), deduplicating by SHA-256 and leaving undecodable data inline as a
   reported failure. `--upload-media <file…>` streams local files into the configured store.
-- Deleting media is soft; blobs are left behind. Nothing migrates existing inline rows into blob storage.
+- Deleting media is soft; stored files are left behind. Nothing migrates existing inline rows into the media store.
 
 ### 4.12 Page lifecycle: history, workflow, redirects {#M.IDEA-§4.12}
 - **History.** `Pages` is a SQL Server system-versioned temporal table; Admin's Page History panel reads
@@ -397,39 +399,32 @@ In a Data page body, a citizen is placed with a PascalCase HTML tag:
 - First-party themes: Autumn, Cyberspace, Hardware, Ideas, Spring, Summer, Winter. A page whose theme
   key does not resolve falls back to the built-in `bootstrap` theme.
 
-### 4.14 Deployment and the public demo {#M.IDEA-§4.14}
-- One build runs as **two deployments** on one Linux App Service plan: **`mindattic`** (the company
-  site, https://mindattic.azurewebsites.net) and **`mindattic-ideas-demo`** (a public, vanilla install,
-  https://mindattic-ideas-demo.azurewebsites.net). Runbook: [`docs/DEPLOYMENT.md`](DEPLOYMENT.md).
-- `infra/main.bicep` (+ `infra/webapp.bicep` per site) provisions the plan, both web apps, Azure SQL
-  (Entra-only), a storage account (no shared keys, no public blobs), Key Vault, and role assignments.
-  `appName = mindattic-ideas` is the name base of every shared resource. Bicep owns every app setting;
-  Key Vault references live in the template and `infra/provision.ps1` generates the secret values.
-- **Passwordless.** Each site has a system-assigned managed identity for SQL, Blob Storage and Key Vault.
-  The app identity holds `db_datareader` + `db_datawriter` only, so schema changes come only from CI.
-- **App-setting names are alphanumeric**, because App Service on Linux rewrites `.` and `-` in setting
-  names; Authentication and Vault match keys by letters and digits.
-- **CI** (`.github/workflows/azure-deploy.yml`, push to `main`, GitHub OIDC): build (restore from the
-  vendored `lib/local-packages/` + nuget.org, full NUnit suite, publish, generate `seed/demo.idealist`
-  and the idempotent migration script) → migrate (company database and the demo template, Entra token,
-  single-run firewall rule) → deploy the company site and wait until `/_health` reports this commit ready
-  and `/` answers → deploy the demo → reset the demo. The two sites never cold-start together on the
-  single-core B1 plan. Deploy never proceeds after a migrate that ran and failed.
-- **Startup:** the server listens first, then runs the boot sequence (discovery, seed, admin bootstrap,
-  provisioning) through `StartupGate`: transient failures (SQL, socket, timeout, Azure identity) are
-  retried with backoff, a permanent one exits with code 1, never an unhandled abort (exit 134). Until the
-  sequence finishes every request but `/_health` gets `503 starting`.
+### 4.14 Deployment {#M.IDEA-§4.14}
+- **One local deployment.** IdeaCms is an internal app: the shared run menu (`run.bat` / `run.ps1`,
+  Redeploy, or `/release`) publishes one flat, self-contained Release build to `<Release folder>\IdeaCms`
+  (`R:\Apps\IdeaCms`), carrying the deployed `media\` into each new build. Both the Debug run and the
+  deployed copy run as Development on `https://localhost:7207`. Runbook: [`docs/DEPLOYMENT.md`](DEPLOYMENT.md).
+- **Azure is retired** (2026-11-26, MAT-T297): the App Service sites (company site `mindattic` and the
+  public demo `mindattic-ideas-demo`), Azure SQL, Blob Storage, Key Vault, the `azure-deploy.yml` CI
+  deploy and the hourly `demo-reset.yml` are gone. The workflow files and `infra/*.bicep` remain in the
+  repo unused; `infra/provision.ps1` and `infra/migrate.ps1` were removed (IDEA-T88).
+- **Database:** SQL Server through `ConnectionStrings:IdeaCms`, falling back to `IdeaCmsDev` on LocalDB
+  when none is set; databases are moving to mindattic-01 (M.ORCH-T3203). Development applies the EF
+  migrations at boot; Production does not.
+- **Secrets and keys** come from the machine-local MindAttic.Vault buckets (`Security`,
+  `PackageSigning`); the Data Protection key ring is on local disk (`DataProtection:KeyRingPath`, default
+  `%APPDATA%\MindAttic\DataProtection\IdeaCms`, DPAPI-protected in Production on Windows). Media is on
+  local disk ([§4.11](#M.IDEA-§4.11)).
+- **Restore** uses only the vendored `lib/local-packages/` and nuget.org, so any clone resolves the same.
+- **Startup:** the server listens first, then runs the boot sequence (migrate in Development, discovery,
+  seed, admin bootstrap, provisioning) through `StartupGate`: transient failures (SQL, socket, timeout)
+  are retried with backoff, a permanent one exits with code 1, never an unhandled abort (exit 134). Until
+  the sequence finishes every request but `/_health` gets `503 starting`.
 - **`/_health`** is a liveness probe that never touches the database and answers as soon as the server
   listens; `X-IdeaCms-Ready` and `X-IdeaCms-Version` (build + commit) report boot state.
-- **The demo** is reset hourly by `.github/workflows/demo-reset.yml`: rotate the admin password, stop the
-  demo and pin the new password, replace the demo database with a copy of `IdeaCmsDemoTemplate`,
-  empty its media, start it (its one boot on the empty database seeds `admin` from the new password),
-  sign in for real, then publish the login. The demo identity reaches only its own vault and containers; the company
-  identity can read one demo secret (`credentials`). Demo admins cannot run code: unsigned packages are
-  refused and markup is sanitized.
-- Product hooks used by the demo, all inert unless configured:
+- **Demo hooks** from the retired public demo stay in the product, all inert unless configured:
   `MindAttic:Auth:Bootstrap:RequirePasswordChange=false`; `IdeaCms:Packages:StorageRoot`; `IDemoAccess`
-  (demo URL and status, never credentials); `POST /_demo/reveal` returns the login only for a
+  (demo URL and status, never credentials); `POST /_demo/reveal` returns a login only for a
   server-verified Turnstile token bound to the `demo-reveal` action, 5/min per IP, `no-store`, 503 when
   Turnstile keys are absent.
 
@@ -490,13 +485,12 @@ These are the **project-specific** laws:
 
 **Build/test evidence (2026-10-03):** `dotnet test src/IdeaCms.Tests` → **Passed: 586, Failed: 0,
 Skipped: 0**. The SQL Server temporal proof (`PageHistorySqlServerTests`) is `[Explicit]` and runs
-against the development database (`IdeaCmsDev` in Azure SQL) on demand.
+against the development database (`IdeaCmsDev`) on demand.
 
-**Live:** the company site and the demo run on Azure from the CI pipeline. The hourly `demo-reset.yml`
-workflow passes (run 37152987331, 2026-10-03: stop, pin, swap, start, real sign-in, publish). The
-`azure-deploy.yml` run 37156225976 (2026-10-03) is green end to end: the company site listened 25 s after
-`dotnet` started, finished its boot sequence 33 s later, and reported the pushed commit ready; then the
-demo deployed and its reset signed in with the new password.
+**Deployment:** local only, the run menu's Release copy at `R:\Apps\IdeaCms` ([§4.14](#M.IDEA-§4.14)).
+Azure (the company site, the public demo and their CI) was retired on 2026-11-26 (MAT-T297); before
+that, `azure-deploy.yml` run 37156225976 and `demo-reset.yml` run 37152987331 (both 2026-10-03) were
+green end to end.
 
 Proven working (each cited in [`USER_STORIES.md`](USER_STORIES.md)):
 - ✅ Abstractions SDK (kind bases, `[Idea]`/`[Uses]`/`[Setting]`, plugin slots, page tree, metadata store).
@@ -509,7 +503,7 @@ Proven working (each cited in [`USER_STORIES.md`](USER_STORIES.md)):
 - ✅ Instance settings, Copy/Paste Configuration.
 - ✅ `.idealist` export/import/compose and boot provisioning.
 - ✅ Multi-domain sites, slug history (301), workflow, page history.
-- ✅ Media on local disk and Azure Blob, `--extract-media`, `--upload-media`.
+- ✅ Media on local disk (the Azure Blob provider was removed, IDEA-T213), `--extract-media`, `--upload-media`.
 - ✅ Deployment packaging contract (vendored feed, health route, security floors), demo reveal endpoint.
 
 ## 7. Active frontier {#M.IDEA-§7}
