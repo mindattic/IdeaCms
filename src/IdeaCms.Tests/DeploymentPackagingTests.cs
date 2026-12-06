@@ -173,10 +173,12 @@ public class DeploymentPackagingTests
 
         Assert.Multiple(() =>
         {
-            // The app fail-closes in production without these. docs/DEPLOYMENT.md documents both by
-            // name; if a rename lands here the runbook silently becomes wrong.
-            Assert.That(program, Does.Contain("DataProtection:BlobUri"));
-            Assert.That(program, Does.Contain("DataProtection:KeyVaultKeyId"));
+            // Production keeps its key ring on local disk (IDEA-T88: Azure Blob + Key Vault retired with
+            // MAT-T297); DataProtection:KeyRingPath overrides the folder by name.
+            Assert.That(program, Does.Contain("DataProtection:KeyRingPath"));
+            Assert.That(program, Does.Contain("PersistKeysToFileSystem"));
+            Assert.That(program, Does.Not.Contain("DataProtection:BlobUri"));
+            Assert.That(program, Does.Not.Contain("DataProtection:KeyVaultKeyId"));
             // App Service health-checks this path (infra/main.bicep healthCheckPath).
             Assert.That(program, Does.Contain("/_health"));
         });

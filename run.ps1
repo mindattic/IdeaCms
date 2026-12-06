@@ -40,8 +40,8 @@ param(
 $ErrorActionPreference = 'Stop'
 
 # The override block: every key is optional; delete what you don't need. See deploy-lib.ps1's header for each key.
-# IdeaCms runs locally only (LocalDB IdeaCmsDev): Production needs Azure Data Protection, so both runs are Development.
-# The Azure web-app deploy (infra\provision.ps1, infra\migrate.ps1) was retired with Azure (MAT-T297) and is not here.
+# IdeaCms runs locally only, and both runs are Development (Production keeps its Data Protection key ring on local disk).
+# The Azure web-app deploy was retired with Azure (MAT-T297); infra\provision.ps1 and infra\migrate.ps1 are gone (IDEA-T88).
 # PreBuild packs the first-party library into the host once per Redeploy and carries the deployed media\ (uploads) into
 # the new build; IDEAS_DROPBOX points at the packed library so edited packages replace installed ones at boot.
 # PostBuild writes the Vault settings manifest from the deployed copy (LAMP step 7, M.IDEA-T33).

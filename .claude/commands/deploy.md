@@ -26,4 +26,4 @@ Notes:
 - **Watch what gets pushed.** This command commits whatever is staged in `IdeaCms` and pushes `main`. Commit or stash unrelated work first.
 - **The demo resets on its own** every hour. To reset it now, dispatch `demo-reset.yml`: `gh workflow run demo-reset.yml --repo mindattic/IdeaCms`.
 - **Content does not need a deploy.** A page, widget or theme goes live by uploading its `.idea` through Admin. Media goes in through Admin → Media or `--upload-media`. Deploy only when the engine itself changed.
-- Infrastructure changes go through `./infra/provision.ps1 -ResourceGroup rg-mindattic-ideas`, not this command. Full runbook: `docs/DEPLOYMENT.md`.
+- Azure was decommissioned on 2026-11-26 (MAT-T297): `infra/provision.ps1` and `infra/migrate.ps1` were removed (IDEA-T88) so nothing recreates billable resources. IdeaCms now runs locally through `run.ps1`.
