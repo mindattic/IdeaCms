@@ -2,17 +2,17 @@
 
 A single-deployment Blazor CMS for .NET 10: upload a .idea package and a page, theme, plugin or component goes live at once, with no redeploy and no app restart.
 
-**Scope.** The complete product, every epic, feature and story built or still to build, is [SPEC.md](SPEC.md); the current finish line (milestone MS-9, IdeaCms local 1.0) is [RELEASE.md](RELEASE.md). Azure hosting and the public demo described below were retired on 2026-11-26; IdeaCms now runs locally from `R:\MindAttic\Apps\IdeaCms` (IDEA-T20 brings this page up to date).
+**Scope.** The complete product, every epic, feature and story built or still to build, is [SPEC.md](SPEC.md); the current finish line (milestone MS-9, IdeaCms local 1.0) is [RELEASE.md](RELEASE.md). Azure hosting and the public demo were retired on 2026-11-26 (MAT-T297); IdeaCms is now an internal app that runs locally, deployed flat to `R:\Apps\IdeaCms` (`<Release folder>\IdeaCms`) by the shared run menu.
 
-[![C#](https://img.shields.io/badge/language-C%23-239120)](../src) [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)](../src/IdeaCms.Blazor/IdeaCms.Blazor.csproj) [![Blazor Server](https://img.shields.io/badge/Blazor-InteractiveServer-5C2D91)](../src/IdeaCms.Blazor) [![Azure App Service](https://img.shields.io/badge/hosted%20on-Azure%20App%20Service-0078D4)](DEPLOYMENT.md) [![Status](https://img.shields.io/badge/status-live-2ea44f)](https://mindattic-ideas-demo.azurewebsites.net)
+[![C#](https://img.shields.io/badge/language-C%23-239120)](../src) [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)](../src/IdeaCms.Blazor/IdeaCms.Blazor.csproj) [![Blazor Server](https://img.shields.io/badge/Blazor-InteractiveServer-5C2D91)](../src/IdeaCms.Blazor) [![Status](https://img.shields.io/badge/status-local%20internal%20app-2ea44f)](RELEASE.md)
 
 ![The IdeaCms brochure page, served by Ideas itself on the company site](images/ideas-brochure.png)
 
-Try it: the public demo at [mindattic-ideas-demo.azurewebsites.net](https://mindattic-ideas-demo.azurewebsites.net) is a vanilla install with every first-party package, wiped and re-provisioned every hour. The current admin login is shown (behind a human check) on the [Ideas page](https://mindattic.azurewebsites.net/ideas) of the company site, which itself runs on Ideas.
+There is no public demo any more: run it locally (see Quick start) and sign in at `/login`.
 
 ## Why
 
-- Host many pages, and many domains, from one App Service, one app pool and one database, instead of one web app per landing page.
+- Host many pages, and many domains, from one app and one database, instead of one web app per landing page.
 - Ship a new page, theme or widget by uploading a zip. It is live the moment the upload finishes: no pipeline, no restart.
 - Never break a live page by shipping. Versions are whole numbers that coexist, so `V2` lands beside `V1` and pinned pages keep working.
 - Never show a crash for a missing piece. A missing or disabled reference renders a clickable placeholder and raises an Admin Inbox alert.
@@ -29,8 +29,6 @@ Try it: the public demo at [mindattic-ideas-demo.azurewebsites.net](https://mind
 - Every Theme, Plugin and Component instance is configurable from a schema-generated admin editor, with Copy and Paste Configuration between instances.
 - Every theme ships a light and a dark palette; the ThemeToggle plugin switches them without a flash of the wrong mode.
 
-![The hourly-reset public demo, a vanilla Ideas install](images/public-demo.png)
-
 **Packaging and versioning**
 
 - The `.idea` package is a plain zip with one required `idea.json` manifest. Data packages install with zero build and zero recycle.
@@ -44,14 +42,12 @@ Try it: the public demo at [mindattic-ideas-demo.azurewebsites.net](https://mind
 
 - One deployment, many domains: each Site row has host bindings, so two domains can both own a `/frontpage`.
 - Portable `.idealist` files move authored content (pages, settings, media, packages list) between environments.
-- Media is stored on local disk or Azure Blob, chosen by config, always addressed as `/_media/{uid}`.
-- Sign-in through MindAttic.Authentication; credentials through MindAttic.Vault; passwordless managed identity in Azure.
-
-![mindattic.azurewebsites.net, the company site, built from Ideas pages and first-party components](images/company-site.png)
+- Media is stored on local disk through MindAttic.Storage (the Azure Blob provider was removed, IDEA-T213), always addressed as `/_media/{uid}`.
+- Sign-in through MindAttic.Authentication; credentials through MindAttic.Vault (machine-local Vault files).
 
 ## Quick start
 
-Prerequisites: the .NET 10 SDK, the Azure CLI signed in (`az login`) with an account that can open the development database (with no `ConnectionStrings:IdeaCms` configured the host uses database `IdeaCmsDev` on `sql-mindattic-f65744.database.windows.net`, signed in as you; no local SQL Server is needed), and the machine-local MindAttic.Vault files described in [`docs/DEV_LOGIN.md`](docs/DEV_LOGIN.md).
+Prerequisites: the .NET 10 SDK, a SQL Server database for the CMS (with no `ConnectionStrings:IdeaCms` configured, a Development run falls back to database `IdeaCmsDev` on `(localdb)\MSSQLLocalDB` from `appsettings.Development.json`; databases are moving off local SQL Server to mindattic-01, M.ORCH-T3203, so set `ConnectionStrings__IdeaCms` once that server is yours to use), and the machine-local MindAttic.Vault files described in [`docs/DEV_LOGIN.md`](docs/DEV_LOGIN.md).
 
 ```powershell
 git clone https://github.com/mindattic/IdeaCms.git
@@ -64,7 +60,7 @@ dotnet run --project src/IdeaCms.Blazor
 
 The host listens on `https://localhost:7207` and `http://localhost:5229` (`Properties/launchSettings.json`). Sign in at `/login` as `admin` with the Vault bootstrap token; you are forced to change the password on first sign-in ([`docs/DEV_LOGIN.md`](docs/DEV_LOGIN.md)). Then open `/admin` to create pages and upload `.idea` files.
 
-`run.bat` (or `run.ps1`) opens the MindAttic run menu: 1) Redeploy packs the library and publishes Release to `<Release folder>\IdeaCms\` (R:\Apps\IdeaCms here; keeping its uploaded `media\`), 2) Run Debug (from the repo's own bin), 3) Run Release; `13` is Deploy & Run. Both runs are Development on the URLs above, against LocalDB. The Azure web-app deploy under `infra\` is retired (Azure was decommissioned) and is not part of the menu.
+`run.bat` (or `run.ps1`) opens the MindAttic run menu: 1) Redeploy packs the library and publishes Release to `<Release folder>\IdeaCms\` (R:\Apps\IdeaCms here; keeping its uploaded `media\`; one flat Release, no Debug copy), 2) Run Debug (from the repo's own bin), 3) Run Release; `13` is Deploy & Run. Both runs are Development on the URLs above, against the configured connection string (the LocalDB fallback if none). There is no cloud deploy: Azure was decommissioned and nothing in the menu publishes online.
 
 ## How it works
 
@@ -253,10 +249,10 @@ library/                              first-party Themes, Plugins, Components
 samples/IdeaCms.Page.HelloWorld   the reference modular Page
 templates/maidea-page                 dotnet new template that scaffolds a Page
 seed/                                 demo and mindattic-site idealists
-infra/                                Bicep and provisioning scripts for Azure
+infra/                                retired Azure Bicep (main.bicep, webapp.bicep); provisioning scripts are removed
 e2e/                                  Cypress end-to-end suite
 docs/                                 Codex canon: BIBLE, AMENDMENTS, USER_STORIES, guides
-tools/                                build-readme, codex, deploy, install-library, shoot (screenshots)
+tools/                                build-demo-idealist, codex, import-frontpage, install-library, shoot (screenshots)
 ```
 
 ## Authoring a Page from the template
@@ -404,7 +400,7 @@ A per-page tweak is either inline CSS in the Page definition or an uploaded `.id
 
 ## Trust and security
 
-Sign-in is delegated to [MindAttic.Authentication](https://github.com/mindattic/MindAttic.Authentication) (Argon2id with pepper, Vault-backed, hardened sessions). `src/IdeaCms.Blazor/Program.cs` wires it with `AddMindAtticAuthentication<CmsDbContext>(...)` and `AppName = "Ideas"`, a hard per-app trust boundary with no cross-app SSO. The package (6.0.0) sends auth email over SMTP once `MindAttic:Vault:Notifications:email` is complete (dev: the Vault `Notifications` bucket, already loaded; prod: `MindAttic__Vault__Notifications__email__*` app settings, which `infra/main.bicep` does not set); until then it logs a startup warning and sends nothing. That covers password-reset links and security alerts (password changed or reset, two-step verification turned on, recovery code used, repeated failed sign-ins, new-device sign-in, email changed, account deactivated). Self-service reset: `/login` links to `/forgot-password` (the library's `MaForgotPassword`), and the emailed link opens `/account/reset` (`MaResetPassword`). Links are built from `MindAttic:Auth:Reset:PublicBaseUrl`: `https://localhost:7207` in `appsettings.Development.json`; `infra/main.bicep` sets `https://mindattic.azurewebsites.net` for the company site and `https://mindattic-ideas-demo.azurewebsites.net` for the demo, applied on the next `infra/provision.ps1` run. What stays Ideas-owned is the raw-content trust gate:
+Sign-in is delegated to [MindAttic.Authentication](https://github.com/mindattic/MindAttic.Authentication) (Argon2id with pepper, Vault-backed, hardened sessions). `src/IdeaCms.Blazor/Program.cs` wires it with `AddMindAtticAuthentication<CmsDbContext>(...)` and `AppName = "Ideas"`, a hard per-app trust boundary with no cross-app SSO. The package (6.0.0) sends auth email over SMTP once `MindAttic:Vault:Notifications:email` is complete (dev: the Vault `Notifications` bucket, already loaded; any other machine: `MindAttic__Vault__Notifications__email__*` environment variables); until then it logs a startup warning and sends nothing. That covers password-reset links and security alerts (password changed or reset, two-step verification turned on, recovery code used, repeated failed sign-ins, new-device sign-in, email changed, account deactivated). Self-service reset: `/login` links to `/forgot-password` (the library's `MaForgotPassword`), and the emailed link opens `/account/reset` (`MaResetPassword`). Links are built from `MindAttic:Auth:Reset:PublicBaseUrl`: `https://localhost:7207` in `appsettings.Development.json`. What stays Ideas-owned is the raw-content trust gate:
 
 - On save, a page body is stamped `ContentTrust.Author` only if the writer holds the `Cms.AuthorRawMarkup` claim (Admin role); otherwise `Untrusted`.
 - Every page body, at every trust level, goes through HtmlSanitizer before rendering ([M.IDEA-§4.6](BIBLE.md#M.IDEA-§4.6)). No script, event handler, `javascript:` / `vbscript:` / `data:` URL, frame, form, embed or style element survives in page markup.
@@ -429,7 +425,7 @@ Precedence, highest first: `host:port`, then `host`, then `*.domain`, then `*`, 
 - Nothing changes for a single-site install: a site with no bindings answers every hostname it is the default for.
 - The bare route `/` prefers the Site-scope `page.frontpage` setting over the Host-scope one, so each domain lands on its own front page.
 - An idealist carries one site (`--export-idealist --site <key>`); importing creates that site when it is absent.
-- Behind a proxy, the real `Host` header must reach the app. `UseForwardedHeaders` deliberately does not trust `X-Forwarded-Host`. Azure App Service passes the real Host, so custom domains work as-is.
+- Behind a proxy, the real `Host` header must reach the app. `UseForwardedHeaders` deliberately does not trust `X-Forwarded-Host`.
 
 ## Host CLI
 
@@ -507,17 +503,16 @@ dotnet build IdeaCms.slnx -c Debug
 dotnet test src/IdeaCms.Tests/IdeaCms.Tests.csproj
 ```
 
-The NUnit suite gates every deployment. `PageHistorySqlServerTests` is `[Explicit]` and needs the development database (`IdeaCmsDev` in Azure), so CI does not run it. `MindAtticLogSqlServerTests` is `[Explicit]` too: it creates and drops scratch databases, so it is the one thing here that still needs a local SQL Server (LocalDB).
+The NUnit suite gates every deployment. `PageHistorySqlServerTests` is `[Explicit]` and needs the development database (`IdeaCmsDev`), so CI does not run it. `MindAtticLogSqlServerTests` is `[Explicit]` too: it creates and drops scratch databases, so it is the one thing here that still needs a local SQL Server (LocalDB).
 
 Codex docs tooling:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\codex.ps1 digest
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\codex.ps1 doctor
-powershell -NoProfile -ExecutionPolicy Bypass -File tools\build-readme.ps1
 ```
 
-`digest` regenerates `docs/BIBLE.digest.md`, `doctor` validates the canon, and `build-readme` regenerates `README.htm` from this file.
+`digest` regenerates `docs/BIBLE.digest.md` and `doctor` validates the canon. This file is the wiki front page: the root `README.md` is a generated pointer to it, so edit `docs/`, not the README.
 
 ## End-to-end tests
 
@@ -538,23 +533,16 @@ npm run cy:run
 
 ## Deployment
 
-One build runs as two deployments on one App Service plan ([M.IDEA-§4.14](BIBLE.md#M.IDEA-§4.14)); the full runbook is [docs/DEPLOYMENT.md](DEPLOYMENT.md).
+IdeaCms is an internal app with one local deployment ([RELEASE.md](RELEASE.md), milestone MS-9 "IdeaCms local 1.0"). Azure (web apps, Azure SQL, Blob, Key Vault, the public demo and the hourly demo reset) was decommissioned on 2026-11-26 (MAT-T297).
 
-| Site | What it is |
-|---|---|
-| [mindattic.azurewebsites.net](https://mindattic.azurewebsites.net) | The company site: MindAttic's own content, on Ideas. |
-| [mindattic-ideas-demo.azurewebsites.net](https://mindattic-ideas-demo.azurewebsites.net) | A public vanilla demo: every first-party package plus one hello-world page, wiped and re-provisioned every hour with a new admin password. |
-
-- Infrastructure is code: `infra/main.bicep` and `infra/webapp.bicep`, applied by `infra/provision.ps1`. Everything is passwordless: each site reaches SQL, Blob Storage and Key Vault through its managed identity.
-- `.github/workflows/azure-deploy.yml` runs on push to `main`: build and test, publish, generate the demo idealist and an idempotent migration script, migrate both databases, deploy the same artifact to both sites, restart and smoke-test, then reset the demo.
-- `.github/workflows/demo-reset.yml` runs hourly and after every deploy. It publishes the new demo login only after signing in with it for real.
+- Deploy with the run menu: `run.bat` / `run.ps1`, pick Redeploy (or `.\run.ps1 -Redeploy`). It builds one flat Release and publishes it to `<Release folder>\IdeaCms` (`R:\Apps\IdeaCms`), keeping the uploaded `media\`. `/release` does the same.
+- The deployed app answers `/_health` with 200. Sign-in and the bootstrap admin are in [DEV_LOGIN.md](DEV_LOGIN.md).
 - Deploy only when the engine changes: pages go live by uploading a `.idea`, not by redeploying.
-
+- `infra/main.bicep`, `infra/webapp.bicep` and `.github/workflows/azure-deploy.yml` / `demo-reset.yml` are leftovers of the Azure setup and are not used. [DEPLOYMENT.md](DEPLOYMENT.md) is the retired Azure runbook (its refresh is ticket IDEA-T105).
 ## Limitations
 
-- The Blazor host needs SQL Server (the `IdeaCmsDev` Azure SQL database in development) and MindAttic.Vault files to run; there is no in-memory mode.
+- The Blazor host needs a SQL Server database (`IdeaCmsDev` by default in development) and MindAttic.Vault files to run; there is no in-memory mode.
 - Uploaded packages render Static or InteractiveServer only; WebAssembly is excluded by design.
-- Expect a few minutes of demo downtime at the top of each hour while it resets.
 
 ## Documentation
 
@@ -566,7 +554,7 @@ This README is a practical tour. The canonical source of truth is the Codex cano
 | [docs/AMENDMENTS.md](AMENDMENTS.md) | Pending decisions not yet folded into the bible (normally empty). |
 | [`docs/USER_STORIES.md`](docs/USER_STORIES.md) | Test-cited stories; every done story names the test that proves it. |
 | [docs/AUTHORING.md](AUTHORING.md) | The full authoring walkthrough: pages, packages, asset bundles, build, pack, upload. |
-| [docs/DEPLOYMENT.md](DEPLOYMENT.md) | Azure provisioning, CI, and the hourly demo reset. |
+| [docs/DEPLOYMENT.md](DEPLOYMENT.md) | The retired Azure runbook (kept for history; refresh tracked as IDEA-T105). |
 | [`docs/DEV_LOGIN.md`](docs/DEV_LOGIN.md) | How to sign in to Admin on localhost safely. |
 | [docs/BIBLE.digest.md](BIBLE.digest.md) | Generated by `tools/codex.ps1 digest`; never hand-edit. |
 | [library/README.md](../library/README.md) | The first-party library's own docs; its canon is under `library/docs/`. |
