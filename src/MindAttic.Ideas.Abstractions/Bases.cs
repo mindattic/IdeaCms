@@ -32,7 +32,9 @@ public abstract class IdeaBase : BlazorComponentBase
     protected static bool IsUnsafeUrl(string? url)
     {
         if (string.IsNullOrWhiteSpace(url)) return false;
-        var t = url.TrimStart();
+        // Browsers drop ASCII tab/CR/LF anywhere in a URL and ignore leading C0 controls/spaces, so
+        // "java	script:" still runs. Remove every control character, then trim, before the scheme check.
+        var t = string.Concat(url.Where(c => !char.IsControl(c))).TrimStart();
         return t.StartsWith("javascript:", StringComparison.OrdinalIgnoreCase)
             || t.StartsWith("data:", StringComparison.OrdinalIgnoreCase)
             || t.StartsWith("vbscript:", StringComparison.OrdinalIgnoreCase);
