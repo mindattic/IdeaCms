@@ -89,16 +89,18 @@ builder.Services.AddMindAtticAuthentication<CmsDbContext>(builder.Configuration,
     };
     if (o.IsProduction)
     {
-        // PROD: persist + protect the Data Protection key ring (the library fail-closes if absent in prod).
+        // PROD: the library fail-closes without a persisted key ring. IdeaCms runs on the owner's machine (Azure was
+        // retired, MAT-T297), so the ring lives on local disk, DPAPI-protected on Windows: DataProtection:KeyRingPath,
+        // default %APPDATA%\MindAttic\DataProtection\IdeaCms (the folder Development already uses).
         o.ConfigureDataProtection = dp =>
         {
-            var cred = new Azure.Identity.DefaultAzureCredential();
-            var blobUri = builder.Configuration["DataProtection:BlobUri"]
-                ?? throw new InvalidOperationException("DataProtection:BlobUri is required in production.");
-            var kvKeyId = builder.Configuration["DataProtection:KeyVaultKeyId"]
-                ?? throw new InvalidOperationException("DataProtection:KeyVaultKeyId is required in production.");
-            dp.PersistKeysToAzureBlobStorage(new Uri(blobUri), cred)
-              .ProtectKeysWithAzureKeyVault(new Uri(kvKeyId), cred);
+            var keyRing = builder.Configuration["DataProtection:KeyRingPath"] is { Length: > 0 } configured
+                ? configured
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                    "MindAttic", "DataProtection", "IdeaCms");
+            Directory.CreateDirectory(keyRing);
+            dp.PersistKeysToFileSystem(new DirectoryInfo(keyRing));
+            if (OperatingSystem.IsWindows()) dp.ProtectKeysWithDpapi();
         };
     }
     // DEV: the library persists the key ring to %APPDATA%\MindAttic\DataProtection\IdeaCms.
