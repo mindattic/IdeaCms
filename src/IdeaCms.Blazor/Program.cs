@@ -45,13 +45,15 @@ builder.Configuration
     .AddEnvironmentVariables();
 builder.Services.AddMindAtticVault(builder.Configuration);
 
-// Connection string resolves through config/env (Vault-compatible). With none configured (a developer
-// machine) it falls back to the local SQL Server development database;
-// the deployed sites always set ConnectionStrings__IdeaCms (infra/main.bicep).
+// Connection string: ConnectionStrings:IdeaCms (config or ConnectionStrings__IdeaCms) when set, else the MindAttic
+// Vault Databases entry on mindattic-01 (IDEA-T223): IdeaCmsDev for a Development run, IdeaCms otherwise. No LocalDB
+// fallback; a missing entry fails at startup naming it.
 var connectionString =
     builder.Configuration.GetConnectionString("IdeaCms")
     ?? Environment.GetEnvironmentVariable("ConnectionStrings__IdeaCms")
-    ?? CmsDbContextFactory.DevelopmentConnectionString;
+    ?? CmsDbContextFactory.FromVault(builder.Environment.IsDevelopment()
+        ? CmsDbContextFactory.DevelopmentEntry
+        : CmsDbContextFactory.ProductionEntry);
 
 // --- CMS Core: EF, discovery over this assembly's citizens + referenced Idea RCLs, catalog, gate,
 //     seed. The MindAttic front page ships as a compiled Page Idea (an RCL NuGet). ---

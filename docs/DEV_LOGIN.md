@@ -49,8 +49,8 @@ entirely. Neither is used.
 
 ## Reset for a clean first login
 
-Empty the database the app is configured with (`ConnectionStrings:IdeaCms`; with none set, `IdeaCmsDev` on
-`(localdb)\MSSQLLocalDB`, until databases move to mindattic-01 under M.ORCH-T3203): drop its tables, or
+Empty the database the app is configured with (`ConnectionStrings:IdeaCms`; with none set, the Vault Databases
+entry `IdeaCmsDev` on mindattic-01; ask the owner before emptying anything there): drop its tables, or
 delete and recreate the database, so the next boot re-runs migrate → seed. The Azure SQL development
 database is gone with the rest of Azure. Optionally
 rotate the dev `bootstrap-token` in `providers.json` between runs.

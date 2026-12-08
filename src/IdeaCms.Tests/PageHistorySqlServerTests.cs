@@ -7,7 +7,7 @@ namespace IdeaCms.Tests;
 /// <summary>
 /// The LIVE temporal proof for M.IDEA-US-B5: <see cref="PageHistoryService.GetHistoryAsync"/> against a
 /// real SQL Server temporal table. [Explicit] because it needs the development database
-/// (IdeaCmsDev in Azure, opened with the developer's az login; run: dotnet test --filter
+/// (IdeaCmsDev on mindattic-01, from its Vault Databases entry; run: dotnet test --filter
 /// FullyQualifiedName~PageHistorySqlServerTests). It only reads.
 /// The frontpage row has a rich edit history, so the assertion demands MULTIPLE temporal versions —
 /// the thing InMemory can never prove.
@@ -15,10 +15,10 @@ namespace IdeaCms.Tests;
 [TestFixture]
 public class PageHistorySqlServerTests
 {
-    private const string Conn = CmsDbContextFactory.DevelopmentConnectionString;
+    private static string Conn => CmsDbContextFactory.DevelopmentConnectionString;
 
     [Test]
-    [Explicit("Requires the development database (IdeaCmsDev in Azure) and an az login that can open it.")]
+    [Explicit("Requires the development database (IdeaCmsDev on mindattic-01) and its Vault Databases entry.")]
     public async Task GetHistoryAsync_OnSqlServer_ReturnsOrderedTemporalVersions()
     {
         var factory = new SqlFactory(Conn);

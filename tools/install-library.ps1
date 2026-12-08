@@ -14,7 +14,8 @@
 #   powershell -File tools\install-library.ps1 -Rebuild         # pack first, then sync
 #   powershell -File tools\install-library.ps1 -Conn "..."      # override the connection string
 #
-# The default database is the development one, IdeaCmsDev on the local SQL Server.
+# The default database is the development one: the MindAttic Vault Databases entry IdeaCmsDev on
+# mindattic-01 (-Database IdeaCms for production; -Conn overrides both).
 #
 # After this script finishes, restart the web app.  The startup sequence installs every .idea in
 # library/ via PackageInstallService (allowOverride:false — idempotent; already-installed versions
@@ -23,10 +24,16 @@
 [CmdletBinding()]
 param(
     [switch]$Rebuild,
-    [string]$Conn = 'Server=(localdb)\MSSQLLocalDB;Database=IdeaCmsDev;Integrated Security=True;TrustServerCertificate=True;Encrypt=False;MultipleActiveResultSets=True;Connect Timeout=60;'
+    [string]$Database = 'IdeaCmsDev',
+    [string]$Conn
 )
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
+
+if (-not $Conn) {   # the Vault Databases entry on mindattic-01 (IDEA-T223); a missing entry throws, naming it
+    . (Join-Path $PSScriptRoot 'vault-database.ps1')
+    $Conn = Resolve-VaultDatabase $Database
+}
 
 $root    = Split-Path $PSScriptRoot -Parent
 $distDir = Join-Path $root 'library\dist'

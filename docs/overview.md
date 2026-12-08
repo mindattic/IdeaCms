@@ -47,7 +47,7 @@ There is no public demo any more: run it locally (see Quick start) and sign in a
 
 ## Quick start
 
-Prerequisites: the .NET 10 SDK, a SQL Server database for the CMS (with no `ConnectionStrings:IdeaCms` configured, a Development run falls back to database `IdeaCmsDev` on `(localdb)\MSSQLLocalDB` from `appsettings.Development.json`; databases are moving off local SQL Server to mindattic-01, M.ORCH-T3203, so set `ConnectionStrings__IdeaCms` once that server is yours to use), and the machine-local MindAttic.Vault files described in [`docs/DEV_LOGIN.md`](docs/DEV_LOGIN.md).
+Prerequisites: the .NET 10 SDK, a SQL Server database for the CMS (with no `ConnectionStrings:IdeaCms` configured, the app uses the MindAttic Vault Databases entry (`%APPDATA%\MindAttic\Databases\providers.json`) on mindattic-01: `IdeaCmsDev` for a Development run (and `dotnet ef`, `tools/install-library.ps1`, `tools/import-frontpage.ps1`), `IdeaCms` otherwise; a missing entry fails naming it, and there is no LocalDB fallback (IDEA-T223)), and the machine-local MindAttic.Vault files described in [`docs/DEV_LOGIN.md`](docs/DEV_LOGIN.md).
 
 ```powershell
 git clone https://github.com/mindattic/IdeaCms.git
@@ -60,7 +60,7 @@ dotnet run --project src/IdeaCms.Blazor
 
 The host listens on `https://localhost:7207` and `http://localhost:5229` (`Properties/launchSettings.json`). Sign in at `/login` as `admin` with the Vault bootstrap token; you are forced to change the password on first sign-in ([`docs/DEV_LOGIN.md`](docs/DEV_LOGIN.md)). Then open `/admin` to create pages and upload `.idea` files.
 
-`run.bat` (or `run.ps1`) opens the MindAttic run menu: 1) Redeploy packs the library and publishes Release to `<Release folder>\IdeaCms\` (R:\Apps\IdeaCms here; keeping its uploaded `media\`; one flat Release, no Debug copy), 2) Run Debug (from the repo's own bin), 3) Run Release; `13` is Deploy & Run. Both runs are Development on the URLs above, against the configured connection string (the LocalDB fallback if none). There is no cloud deploy: Azure was decommissioned and nothing in the menu publishes online.
+`run.bat` (or `run.ps1`) opens the MindAttic run menu: 1) Redeploy packs the library and publishes Release to `<Release folder>\IdeaCms\` (R:\Apps\IdeaCms here; keeping its uploaded `media\`; one flat Release, no Debug copy), 2) Run Debug (from the repo's own bin), 3) Run Release; `13` is Deploy & Run. Both runs are Development on the URLs above, against the configured connection string (the Vault `IdeaCmsDev` entry on mindattic-01 if none). There is no cloud deploy: Azure was decommissioned and nothing in the menu publishes online.
 
 ## How it works
 

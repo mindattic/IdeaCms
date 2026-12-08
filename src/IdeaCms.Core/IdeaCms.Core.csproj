@@ -27,7 +27,7 @@
          Debug build (MA_DEV_AUTH → localhost dev-login bypass). Never present in a release build. -->
     <PackageReference Include="MindAttic.Authentication" Version="7.0.0" />
     <PackageReference Include="MindAttic.Log" Version="3.0.0" />
-    <PackageReference Include="MindAttic.Vault" Version="7.0.0" />
+    <PackageReference Include="MindAttic.Vault" Version="10.0.0" />
     <ProjectReference Include="..\..\..\MindAttic.Authentication\src\MindAttic.Authentication\MindAttic.Authentication.csproj" Condition="'$(Configuration)' == 'Debug' AND Exists('..\..\..\MindAttic.Authentication\src\MindAttic.Authentication\MindAttic.Authentication.csproj')" />
     <PackageReference Include="MindAttic.Storage" Version="1.0.0" />
     <ProjectReference Include="..\..\..\MindAttic.Storage\src\MindAttic.Storage\MindAttic.Storage.csproj" Condition="'$(Configuration)' == 'Debug' AND Exists('..\..\..\MindAttic.Storage\src\MindAttic.Storage\MindAttic.Storage.csproj')" />

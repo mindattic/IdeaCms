@@ -408,8 +408,9 @@ In a Data page body, a citizen is placed with a PascalCase HTML tag:
   public demo `mindattic-ideas-demo`), Azure SQL, Blob Storage, Key Vault, the `azure-deploy.yml` CI
   deploy and the hourly `demo-reset.yml` are gone. The workflow files and `infra/*.bicep` remain in the
   repo unused; `infra/provision.ps1` and `infra/migrate.ps1` were removed (IDEA-T88).
-- **Database:** SQL Server through `ConnectionStrings:IdeaCms`, falling back to `IdeaCmsDev` on LocalDB
-  when none is set; databases are moving to mindattic-01 (M.ORCH-T3203). Development applies the EF
+- **Database:** SQL Server through `ConnectionStrings:IdeaCms` when set, else the Vault Databases entry on
+  mindattic-01: `IdeaCmsDev` in Development, `IdeaCms` otherwise; a missing entry fails naming it, no LocalDB
+  fallback (IDEA-T223, M.ORCH-T3203). Development applies the EF
   migrations at boot; Production does not.
 - **Secrets and keys** come from the machine-local MindAttic.Vault buckets (`Security`,
   `PackageSigning`); the Data Protection key ring is on local disk (`DataProtection:KeyRingPath`, default

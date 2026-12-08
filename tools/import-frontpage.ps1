@@ -19,14 +19,21 @@
 #              DOM swap), and the S12 IIFEs (shine + a11y)           3341..3588
 #
 # Idempotent: re-running rewrites the same content. Run after a fresh seed for full fidelity.
-# The default database is the development one, IdeaCmsDev on the local SQL Server.
+# The default database is the development one: the MindAttic Vault Databases entry IdeaCmsDev on
+# mindattic-01 (-Database IdeaCms for production; -Conn overrides both).
 [CmdletBinding()]
 param(
   [string]$IndexHtm = 'D:\Projects\MindAttic\mindattic.com\index.htm',
-  [string]$Conn = 'Server=(localdb)\MSSQLLocalDB;Database=IdeaCmsDev;Integrated Security=True;TrustServerCertificate=True;Encrypt=False;MultipleActiveResultSets=True;Connect Timeout=60;'
+  [string]$Database = 'IdeaCmsDev',
+  [string]$Conn
 )
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
+
+if (-not $Conn) {   # the Vault Databases entry on mindattic-01 (IDEA-T223); a missing entry throws, naming it
+  . (Join-Path $PSScriptRoot 'vault-database.ps1')
+  $Conn = Resolve-VaultDatabase $Database
+}
 
 function Open-SqlConnection([string]$ConnectionString) {
   Add-Type -AssemblyName 'System.Data'

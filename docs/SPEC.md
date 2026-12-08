@@ -183,7 +183,7 @@ Signed .idea packages install idempotently with whole-number versions, pinned or
   Evidence: IDEA-US-B4, verified by `CmsModelGuardTests`.
 - **S2.2.5 Page history and rollback** — IDEA-T152 — built
   As an Operator, I can inspect and roll back to any prior page state via temporal history in the Admin Page History panel.
-  Evidence: IDEA-US-B5, verified by `PageHistoryServiceTests`: `RestoreAsync_CopiesSnapshotContentFields_OntoCurrentPage`, `RestoreAsync_ReStampsTrust_FromRestoringUserClaims`, `RestoreAsync_NonAdminUser_StampsUntrusted`, `RestoreAsync_UnknownPage_ReturnsFalse`; and the live `PageHistorySqlServerTests.GetHistoryAsync_OnSqlServer_ReturnsOrderedTemporalVersions` ([Explicit], LocalDB).
+  Evidence: IDEA-US-B5, verified by `PageHistoryServiceTests`: `RestoreAsync_CopiesSnapshotContentFields_OntoCurrentPage`, `RestoreAsync_ReStampsTrust_FromRestoringUserClaims`, `RestoreAsync_NonAdminUser_StampsUntrusted`, `RestoreAsync_UnknownPage_ReturnsFalse`; and the live `PageHistorySqlServerTests.GetHistoryAsync_OnSqlServer_ReturnsOrderedTemporalVersions` ([Explicit], IdeaCmsDev on mindattic-01).
 
 #### F2.3 Degradation and Admin Inbox — IDEA-T153 — built
 - **S2.3.1 Deduped Admin Inbox messages** — IDEA-T154 — built

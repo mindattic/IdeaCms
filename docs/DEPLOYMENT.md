@@ -49,7 +49,7 @@ replaces the installed one on the next start.
 | Need | Where it comes from |
 |---|---|
 | The .NET 10 SDK | Only to build; the Release exe is self-contained. |
-| A SQL Server database | `ConnectionStrings:IdeaCms` (config, Vault settings, or `ConnectionStrings__IdeaCms`). With none set, the app falls back to `IdeaCmsDev` on `(localdb)\MSSQLLocalDB` (`appsettings.Development.json`, and `CmsDbContextFactory.DevelopmentConnectionString` in code). Databases are moving off local SQL Server to **mindattic-01** (M.ORCH-T3203): point `ConnectionStrings__IdeaCms` there once its IdeaCms database exists, and point nothing new at LocalDB. It must be SQL Server: `Pages` is a temporal table. |
+| A SQL Server database | `ConnectionStrings:IdeaCms` (config, Vault settings, or `ConnectionStrings__IdeaCms`). With none set, the app uses the MindAttic Vault Databases entry (`%APPDATA%\MindAttic\Databases\providers.json`) on mindattic-01: `IdeaCmsDev` for a Development run (and `dotnet ef`, `tools/install-library.ps1`, `tools/import-frontpage.ps1`), `IdeaCms` otherwise; a missing entry fails naming it, and there is no LocalDB fallback (IDEA-T223). It must be SQL Server: `Pages` is a temporal table. |
 | Auth secrets | The machine-local MindAttic.Vault `Security` bucket (`pepper.v1`, `bootstrap-token`, `reset-token-key`, `dp-kek`); see [DEV_LOGIN.md](DEV_LOGIN.md). No `pepper.v1` means no start. |
 | The package-signing public cert | The Vault `PackageSigning` bucket. Without it every `.idea` install fails closed ([M.IDEA-LAW-10](BIBLE.md#M.IDEA-LAW-10)). |
 | Data Protection key ring | Local disk, `%APPDATA%\MindAttic\DataProtection\IdeaCms` (override with `DataProtection:KeyRingPath`); in Production it is also DPAPI-protected on Windows. |
@@ -101,7 +101,7 @@ A missing local source would otherwise fail the restore with a confusing `NU1101
 
 | Setting | Default | Notes |
 |---|---|---|
-| `ConnectionStrings:IdeaCms` | LocalDB `IdeaCmsDev` | Moving to mindattic-01 (M.ORCH-T3203). |
+| `ConnectionStrings:IdeaCms` | Vault Databases entry `IdeaCmsDev` (Development) / `IdeaCms` | Both on mindattic-01 (IDEA-T223). |
 | `DataProtection:KeyRingPath` | `%APPDATA%\MindAttic\DataProtection\IdeaCms` | Production only reads it; Development always uses the default folder. |
 | `Media:Provider` | `local` | Anything else fails startup closed. |
 | `MindAttic:Auth:Reset:PublicBaseUrl` | `https://localhost:7207` | The base of password-reset links. |
@@ -147,7 +147,7 @@ A missing local source would otherwise fail the restore with a confusing `NU1101
 bucket is missing that key; see [DEV_LOGIN.md](DEV_LOGIN.md).
 
 **`[startup] initialisation FAILED` after a SQL error.** The connection string points at a server that
-is not there: LocalDB not started, or a mindattic-01 database that does not exist yet. Development
+is not reachable: mindattic-01 down or off the tailnet, or a Vault Databases entry naming the wrong database or login. Development
 retries transient SQL failures for about four minutes before giving up.
 
 **`/_health` is 200 but every page 404s.** The catalog seeded but no pages exist: expected on a
