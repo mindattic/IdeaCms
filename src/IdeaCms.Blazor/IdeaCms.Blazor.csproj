@@ -38,6 +38,7 @@
   </ItemGroup>
 
   <PropertyGroup>
+    <ApplicationIcon>..\..\assets\ideas.ico</ApplicationIcon>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
