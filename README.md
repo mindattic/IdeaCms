@@ -1,6 +1,10 @@
 <!-- mindattic:readme-pointer v1 | Generated from MindAttic.Agency/shared/readme-pointer (MAT-T355). The documentation lives on the MindAttic wiki; this repo's former README is docs/overview.md, which the wiki uses as its front page. Edit docs/, not this file. -->
 # IdeaCms
 
+<!-- mindattic:showcase -->
+**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/ideacms/)**
+<!-- /mindattic:showcase -->
+
 A single-deployment Blazor CMS for .NET 10: upload a .idea package and a page, theme, plugin or component goes live at once, with no redeploy and no app restart.
 
 ## [Read the documentation &rarr;](https://mindattic.com/wiki/docs/index.php?title=IdeaCms)
