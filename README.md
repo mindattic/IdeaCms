@@ -2,7 +2,7 @@
 # IdeaCms
 
 <!-- mindattic:showcase -->
-**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/ideacms/)**
+[![IdeaCms tour](https://mindattic.com/projects/ideacms/shots/ideacms-shot-00.jpg)](https://mindattic.com/projects/ideacms/)
 <!-- /mindattic:showcase -->
 
 A single-deployment Blazor CMS for .NET 10: upload a .idea package and a page, theme, plugin or component goes live at once, with no redeploy and no app restart.
