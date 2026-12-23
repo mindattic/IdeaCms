@@ -668,3 +668,4 @@ updated: 2026-10-03
 | IDEA-T245 | 2026-12-17 | feature | closed | The app's exe carries its own icon (ApplicationIcon on its assets icon), so the taskbar, window and MindAttic Apps shortcut stop showing the stock icon; part of MAT-T703 | de56eab |
 | IDEA-T246 | 2026-12-18 | fix | closed | Release pack-all reported failed=4 (Summer, OutfitFont, FromHtml, VideoEmbed); not reproducible on rerun - repacked cleanly, release succeeded, app starts. No code change. | — |
 | IDEA-T247 | 2026-12-18 | feature | closed | Tour script: a real scripted tour for the MindAttic TourGroup (AUTO-T88) - browse the idea list, open one idea, show its editor and history; today it only gets the default (scroll the page / show the window for 30 s) | Auto.GamePlay@501df45 |
+| IDEA-T248 | 2026-12-23 | fix | closed | docs/overview.md: links with code in their text still point from the repo root (docs/docs/...), so they are broken | 3cfb73d |
