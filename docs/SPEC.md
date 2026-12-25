@@ -431,3 +431,15 @@ Authors theme, compose and add media to any page without code, on themes proven 
 | 2026-11-30 | Specification written from the BIBLE, USER_STORIES, RELEASE charter, code and ticket history; the four open USER_STORIES items became MS-140; Azure hosting stories moved to Never | MAT-T384 |
 | 2026-11-30 | MAT-T462 single-source pass: 10 renamed; bucket epic E7 "Docs match reality" (IDEA-T96) dissolved, its features moved into E5 as F5.4/F5.5 and closed wont-do; "Known bug fixes" reframed as "Pages render correctly and safely"; MS-140 requires MS-9 (IDEA-T202 requires IDEA-T94, IDEA-T95) | MAT-T469 |
 | 2026-11-30 | MAT-T477 owner story for MindAttic.Storage (M.MDIA-T52) | MAT-T477 |
+
+## 9. Electron app
+Epic **IdeaCms Electron app** (IDEA-T228): the authoring and admin app gets an Electron app (`src/IdeaCms.Electron`,
+built as `IdeaCms.Electron.exe`) and a browser build of the same React UI served at `/app/`, both over the ASP.NET
+host `src/IdeaCms.Blazor`. The Blazor admin and the public sites stay. Features and stories ticketed so far:
+
+- **Feature: Bridge contract on the host** (IDEA-T230)
+  - Story: Host serves the Bridge (IDEA-T231)
+  - Story: Browser build of the renderer (IDEA-T234)
+  - Story: Electron app on paper (IDEA-T239)
+- **Feature: Electron app shell** (IDEA-T241)
+  - Story: App starts and connects (IDEA-T242)
