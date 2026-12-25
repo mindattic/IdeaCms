@@ -240,6 +240,8 @@ src/
   IdeaCms.Rendering           rendering support (CmsHead, PageHost)
   IdeaCms.Sdk                 the ma-idea CLI
   IdeaCms.Blazor              the Blazor Web App host and its CLI verbs
+  IdeaCms.Electron            the authoring app: Electron and React on the MindAttic.Components kit
+                                        (npm install, then npm run build or npm run dev); connects to a running host
   IdeaCms.Tests               NUnit suite
 library/                              first-party Themes, Plugins, Components
   IdeaCms.Library.slnx        independent solution; references only Abstractions
